@@ -185,14 +185,11 @@ because it asks no choices at all.
 - Running several ideas in auto at once.
 - A setting that makes auto the default. It's asked every time.
 
-## Open questions
+## Decided
 
-1. **Long runs.** An auto run is many steps in one go. Should uxos give short progress
-   lines ("journey done, starting screen specs") or stay quiet until the end?
-   Suggestion: one short line per step.
-2. **Switching mid-run.** Should the user be able to interrupt an auto run to switch to
-   step by step, or only switch at the end? Suggestion: at the end, plus any time they
-   stop the run themselves.
-3. **Shared entries for "carry on".** If an auto idea is carried on later in step by step
-   mode, are held entries offered at the next shared-file step, or only at decide?
-   Suggestion: at the next shared-file step.
+1. **Long runs.** uxos gives one short progress line per step ("journey done, starting
+   screen specs") and shows everything else at the end.
+2. **Switching mode.** At the end of a run, or any time the user stops the run themselves.
+   uxos doesn't pause mid-run to offer it.
+3. **Held shared entries when carrying on step by step.** Offered at the next step that
+   touches a shared file, and again at decide if still held.
