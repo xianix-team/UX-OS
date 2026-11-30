@@ -8,6 +8,8 @@ versions fix them.
 
 ## [Unreleased]
 
+## [0.36.1] — 2026-11-30
+
 ### Added
 - **Ideas start without the command.** Floating an idea in plain words ("what if…", "I have
   an idea", "just a thought") starts the idea flow. And when a request would change
@@ -488,7 +490,8 @@ right and the arrangement wrong, because nothing in the model said *where* thing
 - `/uxos:edge-cases`, `/uxos:requirements`, `/uxos:screen-spec`.
 - `docs/quick-start.md`.
 
-[Unreleased]: https://github.com/xianix-team/UX-OS/compare/v0.36.0...HEAD
+[Unreleased]: https://github.com/xianix-team/UX-OS/compare/v0.36.1...HEAD
+[0.36.1]: https://github.com/xianix-team/UX-OS/releases/tag/v0.36.1
 [0.36.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.36.0
 [0.35.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.35.0
 [0.34.8]: https://github.com/xianix-team/UX-OS/releases/tag/v0.34.8
