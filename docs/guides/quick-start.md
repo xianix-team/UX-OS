@@ -565,14 +565,64 @@ where things drift. The difference is where it's kept:
 - nothing else in uxos treats it as real: no Units, no dev handoff, nothing added to the
   design system or the product's code.
 
-**Step by step or auto.** After uxos says the idea back and you confirm it, it asks how to
-work:
-- **Step by step (recommended):** you check each stage before it's saved, as everywhere else.
-- **Auto:** uxos makes the calls at each stage, writes the journeys and screen specs, designs
-  the screens, and then shows you the mockups with a **decision list**: every choice it made
-  and every guess, guesses first. Change any choice and uxos redoes that stage and the ones
-  after it. It doesn't touch the feature map or to-be-solved until you say yes at the end,
-  and nothing it made counts as approved: if you go ahead, you review each file first.
+### Step by step or auto
+
+After uxos says the idea back and you confirm it, it asks how to work:
+```
+How do you want to work on this idea?
+1. Step by step: you check each stage before it's saved (recommended)
+2. Auto: I make the calls, design the screens, and show you everything at the end
+   with the choices I made
+```
+- **Step by step** is the usual way: you see each stage (the journey, the screen specs, the
+  mockup) and say yes before it's saved. Choose it when the idea matters or you already have
+  opinions about how it should work.
+- **Auto** is for a quick "would this even work?". uxos still runs every stage and writes
+  every document, but takes its own recommendation wherever it would normally ask you.
+  Choose it when you'd rather react to a first version than answer questions.
+
+Saying "just show me" or "don't ask me every step" makes uxos suggest auto, but it always
+asks. If you choose auto, it asks one more thing: where the mockups go. A mockup file in the
+idea's folder is the fastest; Claude Design, Figma or a design prompt are offered if your
+project uses them.
+
+**While auto runs** you see one short line per stage ("journey done, starting screen
+specs"). It stops to ask only when:
+- the idea would contradict something already approved;
+- another idea changes the same thing in the opposite direction;
+- the mockup needs a component it can't draw from your design system;
+- something outside the idea is missing, like `patterns.md`. That's work on the product,
+  so it's your call.
+
+Anything else it isn't sure about, it guesses and tells you at the end.
+
+**At the end** you get:
+1. **The mockups.**
+2. **The decision list:** every choice uxos made and every guess, stage by stage, guesses
+   first because that's where it may have drifted. For example:
+
+   | Stage | What uxos chose | What it didn't | Choice or guess |
+   |---|---|---|---|
+   | Journey | the reminder goes out 3 days before check-in | 1 day before; the organiser picks | guess |
+   | Screen specs | the door code shows only on arrival day | show it in the reminder | guess |
+   | Mockups | one screen with the packing list on it | a separate packing list screen | choice |
+
+3. **The files it wrote**, all in the idea's folder.
+4. **What it wants to add to the feature map or to-be-solved.** Auto never writes these on
+   its own; you choose **Add them** or **Not yet**. The idea and its mockups work either
+   way.
+5. **What next:** decide (go ahead, park, discard), **change a choice** from the list (uxos
+   redoes that stage and every stage after it), **switch to step by step** from a stage you
+   pick, or leave it for now.
+
+You can also stop an auto run yourself at any point and carry on step by step.
+
+**Nothing auto made counts as approved.** Its files are drafts marked `decided_by: claude`.
+If you go ahead, uxos first walks you through each one, guesses first, and you approve them
+the normal way before edge cases and Units start. Auto makes exploring faster; it never
+shortens the way into the product.
+
+### Deciding
 
 Once you've seen the mockups, run `/uxos:idea` again and choose:
 - **go ahead:** uxos runs the steps it skipped (edge cases, then Units), moves the files into
