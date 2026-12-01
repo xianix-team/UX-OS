@@ -8,6 +8,8 @@ versions fix them.
 
 ## [Unreleased]
 
+## [0.37.0] — 2026-12-01
+
 ### Added
 - **Auto mode for ideas.** After the read-back, `/uxos:idea` asks: step by step
   (recommended) or auto. Auto runs every step of the normal flow, takes uxos's own
@@ -501,7 +503,8 @@ right and the arrangement wrong, because nothing in the model said *where* thing
 - `/uxos:edge-cases`, `/uxos:requirements`, `/uxos:screen-spec`.
 - `docs/quick-start.md`.
 
-[Unreleased]: https://github.com/xianix-team/UX-OS/compare/v0.36.1...HEAD
+[Unreleased]: https://github.com/xianix-team/UX-OS/compare/v0.37.0...HEAD
+[0.37.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.37.0
 [0.36.1]: https://github.com/xianix-team/UX-OS/releases/tag/v0.36.1
 [0.36.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.36.0
 [0.35.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.35.0
