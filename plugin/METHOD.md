@@ -455,6 +455,14 @@ revisiting it. "Confirmed" anywhere in uxos means `status: approved`.
 Exceptions: the designer's own edits; `open-questions.md` and `uxos/README.md` index entries
 that only list items already shown; and logs a procedure says to append (sync, mirror).
 
+**Auto mode, for ideas only.** When the user chooses auto for an idea (the `idea` procedure
+asks, after the read-back), files inside that idea's folder `uxos/rough-ideas/<name>/` are
+saved without stopping, as `status: draft` with `decided_by: claude`, and every choice and
+guess goes on the idea's decision list, shown at the end. Nothing else changes:
+`blueprint.md` and `to-be-solved.md` entries are held until the user says yes, nothing
+outside the idea's folder is written, and going ahead reviews every auto-made file the
+normal way. Auto mode is never offered for anything except an idea.
+
 **Never take over the designer's browser silently.** Research uses background web search and
 fetch; live pages use the built-in browser pane where it exists; the designer's own Chrome
 (Claude in Chrome) is used only after they've said yes for this session, because it carries

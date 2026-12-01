@@ -19,6 +19,8 @@ below the frontmatter follow each template.
 | `source` | domain, context, patterns | what backed it — url / repo / simulator walk / screenshots / figma / docs / reference material / designer's description |
 | `repo`, `repo_branch`, `synced_commit`, `synced_at` | product-context | the code-sync baseline — which repo and branch count as built, and the commit the model last matched |
 | `design_tools`, `design_master`, `design_master_since` | product-context (`design_master` only when Claude Design is in `design_tools`) | where the project designs, and which side — Claude Design or code — is the design system's source of truth (see design-mirror) |
+| `mode` | idea | `step-by-step` (a check at every stage) \| `auto` (uxos takes its own recommendations inside the idea's folder and lists every choice in §8) |
+| `decided_by` | files in `rough-ideas/<name>/` | `claude` when saved by an auto run without the user seeing it; a person's name or role once they've reviewed it. Going ahead requires none left as `claude` |
 | `user_role` | product-context | who set the project up (designer, product owner, founder, developer, other); steps use plain words and never ask a non-designer an unseen visual choice |
 | `design_records_path` | product-context | only when the designer kept an older project's `uxos/handoff/` folder; omitted otherwise |
 | `mirrored_commit`, `mirrored_at` | design-records/design-system | the code commit Claude Design last mirrored via /design-sync |
@@ -57,7 +59,7 @@ below the frontmatter follow each template.
 | `design-record` | `design-records/<journey-id>.md`, `design-records/design-system.md`, `design-records/code-library.md` | the designer's working record, not for developers (their handoff is `requirements`);  `target`: figma \| code \| claude-design; links out to the Figma file, branch, or `claude_design_url`; revision log for canvases |
 | `open-questions` | `open-questions.md` | — |
 | `new-feature-mapping` | `feature-mapping/<slug>.md` | `driver` + `source_problem` + touchpoints → journey steps |
-| `idea` | `rough-ideas/<name>/idea.md` (+ `feature-mapping.md`, `journeys/`, `screen-specs/`, `design-records/`, `design-prompts/`, `mockup.html` in the same folder) | the person's own words; `state` exploring / parked / going-ahead / adopted / discarded; every entry it flagged in shared files (with the old text), overlaps with other ideas, components drawn but not added. Its journeys use ids `<name>-J<n>` until go ahead. Read by nothing outside the `idea` procedure |
+| `idea` | `rough-ideas/<name>/idea.md` (+ `feature-mapping.md`, `journeys/`, `screen-specs/`, `design-records/`, `design-prompts/`, `mockup.html` in the same folder) | the person's own words; `state` exploring / parked / going-ahead / adopted / discarded; every entry it flagged in shared files (with the old text), overlaps with other ideas, components drawn but not added, and in auto mode the decision list (§8). Its journeys use ids `<name>-J<n>` until go ahead. Read by nothing outside the `idea` procedure |
 
 ## The `idea:` flag
 

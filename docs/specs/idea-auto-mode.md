@@ -1,6 +1,6 @@
 # Spec: auto mode for `/uxos:idea`
 
-Status: **proposed**, not built.
+Status: **built** on this branch (see CHANGELOG, Unreleased).
 Branch: `spec/idea-auto-mode`.
 Builds on: [`idea.md`](idea.md) (released in 0.36.0).
 

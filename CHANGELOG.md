@@ -8,6 +8,17 @@ versions fix them.
 
 ## [Unreleased]
 
+### Added
+- **Auto mode for ideas.** After the read-back, `/uxos:idea` asks: step by step
+  (recommended) or auto. Auto runs every step of the normal flow, takes uxos's own
+  recommendation at each check, and ends with the mockups and a decision list of every
+  choice and guess. Change a choice and that step and the ones after it are redone.
+  Blueprint and to-be-solved entries are held until a yes at the end; auto-made files are
+  `status: draft`, `decided_by: claude`; going ahead reviews each one the normal way first.
+  Auto stops to ask if the idea contradicts approved work, another idea pulls the opposite
+  way, or a component can't be drawn from the design system. Spec in
+  `docs/specs/idea-auto-mode.md`.
+
 ## [0.36.1] — 2026-11-30
 
 ### Added

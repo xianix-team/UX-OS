@@ -5,6 +5,7 @@ name: <idea-name>
 started_by: <who raised it — name or role>
 started_at: <date>
 state: <exploring | parked | going-ahead | adopted | discarded>
+mode: <step-by-step | auto>
 decided_by: <who chose go ahead / park / discard — omit until decided>
 decided_at: <date — omit until decided>
 base_commit: <git commit the idea started from, or "none" outside git>
@@ -33,10 +34,12 @@ Not run while this is an idea: edge cases, requirements (Units), the dev handoff
 ## 3. Flags in shared files
 Every entry this idea added or changed outside its own folder, so a discard can undo it exactly.
 
-| File | Entry | Added or changed | Was (for changed entries) |
-|---|---|---|---|
-| `blueprint.md` | <node id and label> | <added / changed> | <old label, or —> |
-| `to-be-solved.md` | <row> | <added / changed> | <old text, or —> |
+In auto mode an entry is `held, not written` until the user says yes at the end of the run.
+
+| File | Entry | Added or changed | Was (for changed entries) | Written? |
+|---|---|---|---|---|
+| `blueprint.md` | <node id and label> | <added / changed> | <old label, or —> | <added / held, not written> |
+| `to-be-solved.md` | <row> | <added / changed> | <old text, or —> | <added / held, not written> |
 
 ## 4. Overlaps
 Other ideas that flag the same entries. Flagged, never blocked.
@@ -61,3 +64,11 @@ the design system after go ahead, through the normal library procedure.
 | Date | What happened | By |
 |---|---|---|
 | <date> | started | <who> |
+
+## 8. Decision list
+Auto mode only: every call uxos made instead of asking. Guesses first within each step.
+Omit this section in step by step mode.
+
+| Step | Choice made | Options not taken | Choice or guess | Decided by |
+|---|---|---|---|---|
+| <journey / screen specs / mockups …> | <what uxos chose> | <the other options> | <choice / guess> | <claude, or the person who changed it> |

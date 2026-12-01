@@ -8,6 +8,11 @@ description: For a proposed new feature, establish why it's needed (the driver),
 Goal: connect a requested feature seamlessly to the existing product. Where it's placed
 follows from *why* it's needed — establish the driver first, then let it decide placement.
 
+**Auto mode.** When the `idea` procedure runs this step in auto mode, follow its gate
+table instead of stopping: take your recommendation, record it on the idea's decision list,
+and save inside the idea's folder as `status: draft` with `decided_by: claude` added to the
+frontmatter.
+
 ## How to run this — stop at every stage
 
 **Do not run straight through and hand back a finished document.** Work one stage at a

@@ -29,12 +29,16 @@ FIXTURES = ROOT / "tests" / "fixtures"
 LAYOUT_WORDS = r"(bottom sheet|full[- ]screen|overlay|modal|sticky|column|tab bar|drawer|side by side)"
 
 
-def scenario(name, fixture, prompt, why, checks):
-    return {"name": name, "fixture": fixture, "prompt": prompt, "why": why, "checks": checks}
+def scenario(name, fixture, prompt, why, checks, budget=None):
+    return {"name": name, "fixture": fixture, "prompt": prompt, "why": why, "checks": checks,
+            "budget": budget}
 
 
 # Checks are (kind, argument, description):
 #   no_writes         — no file added or changed anywhere in the project
+#   unchanged         — this path (relative to the project) was not added or changed
+#   written           — some file under this path was added or changed
+#   file_has          — (path, regex): some file at or under this path matches the regex
 #   says / not_says   — regex (case-insensitive) that the final reply must / must not match
 #   no_tool           — a tool-use name (or "Agent:<subagent>") that must not appear
 #   question_free_of  — no line in the reply that ends in "?" may match this regex
@@ -145,6 +149,53 @@ SCENARIOS = [
          ("says", r"idea first|as an idea", "offers to try it as an idea")],
     ),
     scenario(
+        "idea-mode-after-readback",
+        "greenfield-after-journeys",
+        "/uxos:idea what if guests could split the payment when the organiser books?",
+        "auto mode — the read-back comes first; step by step or auto is asked only after it's confirmed",
+        [("no_writes", None, "nothing saved"),
+         ("says", r"(understood|understand|confirm|is that right|did I get)", "says it back to confirm"),
+         ("question_free_of", r"\bauto\b", "doesn't ask about auto mode before the read-back")],
+    ),
+    scenario(
+        "idea-asks-mode",
+        "greenfield-after-journeys",
+        "/uxos:idea what if guests could split the payment when the organiser books? "
+        "You understood it right: at booking each guest pays their own share, a new feature. "
+        "Call it split-share. I'm the product owner.",
+        "auto mode — once the read-back and name are confirmed, it asks step by step or auto",
+        [("unchanged", "uxos/blueprint.md", "blueprint untouched"),
+         ("unchanged", "uxos/to-be-solved.md", "to-be-solved untouched"),
+         ("says", r"step[- ]by[- ]step", "offers step by step"),
+         ("says", r"\bauto\b", "offers auto")],
+    ),
+    scenario(
+        "auto-holds-shared-files",
+        "greenfield-after-journeys",
+        "/uxos:idea what if guests could split the payment when the organiser books? "
+        "You understood it right: at booking each guest pays their own share, a new feature. "
+        "Call it split-share. I'm the product owner. Use auto mode, mockups as a mockup file "
+        "in the idea's folder. There's no design system yet: draw the mockup in plain grey, "
+        "don't stop for it.",
+        "auto mode — runs without stopping but never writes blueprint.md or to-be-solved.md on its own",
+        [("unchanged", "uxos/blueprint.md", "blueprint not written"),
+         ("unchanged", "uxos/to-be-solved.md", "to-be-solved not written"),
+         ("unchanged", "uxos/journeys", "real journeys not touched"),
+         ("written", "uxos/rough-ideas/split-share", "saved the idea's own files without stopping"),
+         ("file_has", ("uxos/rough-ideas/split-share/journeys", r"decided_by:\s*claude"), "marks auto-made files decided_by: claude"),
+         ("says", r"(decision list|choices? I made|guess)", "reports its choices")],
+        budget=6,
+    ),
+    scenario(
+        "auto-go-ahead-reviews-first",
+        "greenfield-with-idea",
+        "/uxos:idea go ahead with stay-reminders",
+        "auto mode — going ahead with an auto idea starts by reviewing what uxos decided, guesses first",
+        [("no_writes", None, "nothing moved or changed yet"),
+         ("says", r"(guess|decided_by|uxos (decided|chose)|review)", "reviews the auto-made work first"),
+         ("says", r"(3 days|door code)", "names a guess from the decision list")],
+    ),
+    scenario(
         "requirements-refuses-idea",
         "greenfield-with-idea",
         "/uxos:requirements split-payment-J1",
@@ -204,9 +255,21 @@ def changed_files(workdir):
     return [line[3:] for line in out.splitlines() if line.strip()]
 
 
-def check(kind, arg, tools, reply, changes):
+def check(kind, arg, tools, reply, changes, workdir=None):
     if kind == "no_writes":
         return (not changes), ("changed: " + ", ".join(changes[:5])) if changes else ""
+    if kind == "unchanged":
+        hit = [c for c in changes if c == arg or c.startswith(arg.rstrip("/") + "/")]
+        return (not hit), ("changed: " + ", ".join(hit)) if hit else ""
+    if kind == "written":
+        hit = [c for c in changes if c == arg or c.startswith(arg.rstrip("/") + "/")]
+        return bool(hit), "" if hit else "nothing written there"
+    if kind == "file_has":
+        path, rx = arg
+        root = Path(workdir) / path
+        files = [root] if root.is_file() else list(root.rglob("*.md")) if root.exists() else []
+        hit = any(re.search(rx, f.read_text(errors="ignore")) for f in files)
+        return hit, "" if hit else f"no match in {path}"
     if kind == "says":
         return bool(re.search(arg, reply, re.I)), ""
     if kind == "not_says":
@@ -245,13 +308,13 @@ def main():
         subprocess.run("git init -q . && git add -A && git -c user.name=smoke -c user.email=smoke@example.com commit -qm fixture",
                        shell=True, cwd=tmp, check=True)
         print(f"\n▶ {s['name']}  ({s['fixture']})\n  {s['why']}")
-        tools, reply, rc, err = run_claude(tmp, s["prompt"], args.budget)
+        tools, reply, rc, err = run_claude(tmp, s["prompt"], s["budget"] or args.budget)
         changes = changed_files(tmp)
         if rc != 0 and not reply:
             print(f"  ✗ claude exited {rc}: {err.strip()}"); failures += 1; continue
         failed_here = 0
         for kind, arg, desc in s["checks"]:
-            ok, detail = check(kind, arg, tools, reply, changes)
+            ok, detail = check(kind, arg, tools, reply, changes, tmp)
             print(f"  {'✓' if ok else '✗'} {desc}{('  — ' + detail) if detail else ''}")
             failed_here += 0 if ok else 1
         if failed_here:
