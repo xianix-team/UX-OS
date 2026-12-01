@@ -8,6 +8,11 @@ description: Turn a confirmed journey (proposed, with Step/How/Why/Technical-del
 Goal: hand a designed journey to the tool the designer actually works in, carrying the
 patterns, personas, and rationale with it. Never a bare "go design this."
 
+**Auto mode.** When the `idea` procedure runs this step in auto mode, follow its gate
+table instead of stopping: take your recommendation, record it on the idea's decision list,
+and save inside the idea's folder as `status: draft` with `decided_by: claude` added to the
+frontmatter.
+
 This is the handoff to a **design tool**, not to developers. Their handoff is the Units
 (`requirements-drafting`). What this writes to `uxos/design-records/` is the designer's own
 record.
@@ -31,7 +36,9 @@ prerequisites above apply inside the idea's folder. Don't use Path C, whatever
 `design_master` says. Add nothing to the design system or `patterns.md`; draw new components
 in the mockup and list them in the idea record. Save the design record in the idea's folder
 and prefix the canvas, page, or file title with `idea: <name>`. A standalone `mockup.html` in
-the idea's folder, using the design system read-only, is also offered.
+the idea's folder, using the design system read-only, is also offered. In the idea's auto
+mode, its draft journey and screen specs (`decided_by: claude`) count as approved for this
+step; a missing `patterns.md` is still a stop, as it's product work.
 
 ## Target
 Default to the project's `design_tools` in `product-context.md`; ask only if it's unset or

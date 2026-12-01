@@ -1,6 +1,6 @@
 ---
 name: idea
-description: Take a rough idea as far as mockups through the normal uxos flow, without it becoming part of the product. Its journeys, screen specs and mockups live in uxos/rough-ideas/<name>/, and what it adds to shared files is flagged with the idea's name. Edge cases, requirements and the dev handoff wait until, after seeing the mockups, the user decides to go ahead, park or discard. Nothing changes without their yes.
+description: Take a rough idea as far as mockups through the normal uxos flow, without it becoming part of the product. Step by step (a check at every stage) or auto (uxos makes the calls and shows the mockups with a list of every choice it made). Its journeys, screen specs and mockups live in uxos/rough-ideas/<name>/, and what it adds to shared files is flagged with the idea's name. Edge cases, requirements and the dev handoff wait until, after seeing the mockups, the user decides to go ahead, park or discard.
 ---
 
 # idea
@@ -42,10 +42,23 @@ If the request doesn't already say, ask, as numbered choices:
    **new feature** or **a change to an existing journey** (name the journey). Confirm.
 3. **Suggest a short folder name** (lowercase, hyphens, e.g. `owner-phone-blocking`) and
    confirm it. Refuse a name already used in `uxos/rough-ideas/`.
-4. Draft `uxos/rough-ideas/<name>/idea.md`: their words, verbatim, in §1; `started_by` (ask
-   if unknown); `started_at`; `state: exploring`; `base_commit` from `git rev-parse HEAD`
-   (or `none` outside git). **Show it and save only on a yes.**
-5. Carry on with the route below.
+4. **Ask how to work on it**, always, after the read-back is confirmed and never before:
+
+   > How do you want to work on this idea?
+   > 1. Step by step: you check each stage before it's saved (recommended)
+   > 2. Auto: I make the calls, design the screens, and show you everything at the end
+   >    with the choices I made
+
+   Step by step stays the recommendation for every role. If they asked for speed in plain
+   words ("just show me", "don't ask me every step"), say auto fits that, but still ask.
+   Never pick auto for them. If they choose auto, also ask where the mockups go, offering a
+   standalone `mockup.html` in the idea's folder (recommended, fastest), then only the tools
+   in `design_tools` (Claude Design, Figma, a design prompt). Never the code path.
+5. Draft `uxos/rough-ideas/<name>/idea.md`: their words, verbatim, in §1; `started_by` (ask
+   if unknown); `started_at`; `state: exploring`; `mode`; `base_commit` from
+   `git rev-parse HEAD` (or `none` outside git). **Step by step:** show it and save only on
+   a yes. **Auto:** save it (its content was just confirmed) and say where.
+6. Carry on with the route below: step by step as written, or under **Auto mode**.
 
 ## 2. The route: the normal flow, saved in the idea's place
 
@@ -89,6 +102,63 @@ Notes on the route:
 - **The mockup's name says it's an idea:** prefix the canvas, Figma page, or file title with
   `idea: <name>`.
 
+## Auto mode
+
+Auto skips the waiting, not the work. Every step of the route runs its own procedure in full,
+in the same order, with the same templates and the same limits. What changes is only what
+happens at each point where the procedure would stop for the user:
+
+| Where the procedure would stop | In auto mode |
+|---|---|
+| "Save this?" for a file inside `rough-ideas/<name>/` | save it with `status: draft` and add `decided_by: claude` to its frontmatter, even though the step's own template has no such key |
+| A choice between options (journey shape, how screens split, a layout, a component) | take your recommended option; add it to the decision list with the options not taken |
+| A gap you'd ask about (a missing fact, an unclear rule) | make a reasonable guess, mark it `Assumption` in the file, add it to the decision list as a guess |
+| Open layout questions in a screen spec | answer each with your recommendation, as choices on the list |
+| An entry in `blueprint.md` or `to-be-solved.md` | **don't write it.** Draft it, use it in later steps as if saved, record it in §3 as `held, not written`, and offer it at the end |
+| A prerequisite outside the idea (e.g. `patterns.md` missing) | stop and ask, as in step by step. It's work on the product, not the idea |
+
+Mockups go to the target chosen at the start; don't ask again.
+
+Keep the **decision list** in the idea record §8 as you go: one row per choice or guess,
+with the step, what you chose, the options not taken, and whether it's a choice or a guess.
+
+Give **one short line per step** as it finishes ("journey done, starting screen specs"), and
+nothing else until the end.
+
+### When auto mode stops and asks anyway
+Stop at that point, ask, then carry on in auto:
+- the idea would **contradict** something approved (a journey, screen spec, blueprint node,
+  or to-be-solved item), not just add to it;
+- another idea flags the same entry and the two **pull in opposite directions** (ideas that
+  just sit side by side are flagged as usual);
+- the mockup needs a component you **can't draw sensibly** from the design system.
+
+Everything else you're unsure of becomes a guess on the list, not a question mid-run.
+
+### The end of an auto run
+Show, in this order:
+1. **The mockups**, or where they are.
+2. **The decision list**, step by step, guesses first within each step, since that's where
+   drift hides.
+3. **The files written**, as links.
+4. **Held shared-file entries**, each with its flag, then ask:
+   1. Add them
+   2. Not yet (keep the idea, leave shared files alone)
+
+   On add, write them flagged as in §3 and change §3 to `added`. "Not yet" is fine: the idea's
+   own files and mockups still work.
+5. **What next**, as numbered choices:
+   1. Looks right: decide (go ahead, park, discard)
+   2. Change a choice: they pick one from the list
+   3. Switch to step by step from a step they pick
+   4. Leave it for now
+
+**Changing a choice** redoes that step with their choice (set `decided_by: <who>` on that
+step's file and mark the row on the list as theirs), then redoes every later step, still in
+auto, and ends with this same summary. **Switching** sets `mode: step-by-step` and carries on
+from the chosen step with the normal checks. The user can also stop an auto run at any time
+and switch; never pause mid-run to offer it.
+
 ## 3. The flag
 
 Plain text, `idea: <name>`, on every entry the idea adds or changes in a shared file.
@@ -115,6 +185,9 @@ record, say which step is next, and continue the route. Before continuing, compa
 files the idea is based on with `base_commit` (`git diff <base_commit> -- <files>`). If any
 changed, say what changed first. The user decides whether the idea needs adjusting.
 
+Carry on in the record's `mode`, and say which it is. Carrying on step by step with entries
+still `held, not written` in §3: offer them at the next step that touches a shared file.
+
 ## 5. Decide
 
 Offered once a mockup exists. The user can decide earlier if they want to. Ask, as numbered
@@ -122,6 +195,12 @@ choices: **go ahead**, **park**, or **discard**. Record their reason in their wo
 `decided_by` and `decided_at`.
 
 ### Go ahead
+0. **Review what uxos decided.** If the record says `mode: auto`, or was ever auto (its log
+   or §8), or any file in the folder has `decided_by: claude`, first show each file uxos
+   made, in route order, the normal way, starting with its guesses from the decision list.
+   Each needs a yes, which sets `status: approved` and `decided_by: <who>`. Entries still
+   `held, not written` must be added, and seen, before go ahead continues. Auto mode never
+   shortens the way into the product.
 1. **Check what moved.** Compare the real journeys, blueprint, to-be-solved and patterns the
    idea touches with `base_commit`. Show anything that changed and settle it first.
 2. **Check overlaps.** If another idea flags the same entries, say so. Going ahead with this
@@ -154,7 +233,7 @@ rest of the model.
    - every flagged entry: added entries removed, changed entries restored to their `was:`
      text;
    - the mockup canvas or Figma page, which the user deletes themselves; say where it is.
-2. Remove it only on a yes.
+2. Remove it only on a yes. Entries still `held, not written` are simply dropped.
 3. Where another idea also flags an entry, take off only this idea's flag. If this idea held
    the `was:`, pass it to the other idea.
 4. Set `state: discarded`. The idea record stays, so the decision isn't lost. Git history
@@ -162,7 +241,7 @@ rest of the model.
 
 ## 6. List ideas
 
-A table: name, state, started by and when, last activity (the record's last log date), next
+A table: name, state, mode, started by and when, last activity (the record's last log date), next
 step. Then flag:
 - **Old ideas:** `exploring` or `parked` with no activity for 60 days or more. Ask whether to
   keep or discard each.
@@ -172,6 +251,8 @@ Discarded and adopted ideas are left out unless asked for.
 
 ## Rules
 - Show every file before saving it and save only on a yes, the same as everywhere in uxos.
+  The one exception is auto mode, and only for files inside the idea's own folder.
+- Auto mode is offered only when starting an idea, and never chosen for the user.
 - Only the main conversation writes. A helper may research or read, never write.
 - **Ideas are one-way.** They read the real model; nothing in the real model reads them.
   Other procedures skip anything flagged `idea:` and everything in `uxos/rough-ideas/`

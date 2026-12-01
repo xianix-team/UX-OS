@@ -565,6 +565,15 @@ where things drift. The difference is where it's kept:
 - nothing else in uxos treats it as real: no Units, no dev handoff, nothing added to the
   design system or the product's code.
 
+**Step by step or auto.** After uxos says the idea back and you confirm it, it asks how to
+work:
+- **Step by step (recommended):** you check each stage before it's saved, as everywhere else.
+- **Auto:** uxos makes the calls at each stage, writes the journeys and screen specs, designs
+  the screens, and then shows you the mockups with a **decision list**: every choice it made
+  and every guess, guesses first. Change any choice and uxos redoes that stage and the ones
+  after it. It doesn't touch the feature map or to-be-solved until you say yes at the end,
+  and nothing it made counts as approved: if you go ahead, you review each file first.
+
 Once you've seen the mockups, run `/uxos:idea` again and choose:
 - **go ahead:** uxos runs the steps it skipped (edge cases, then Units), moves the files into
   the project, and takes the `idea:` marks off;

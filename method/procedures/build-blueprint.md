@@ -8,6 +8,11 @@ description: Create the feature map from scratch, or update an existing one with
 Goal: one tree that shows what the product is made of, so every later artifact (journeys,
 matrix, problems, feature-mapping) has a stable set of nodes to point at.
 
+**Auto mode.** When the `idea` procedure runs this step in auto mode, follow its gate
+table instead of stopping: take your recommendation, record it on the idea's decision list,
+and save inside the idea's folder as `status: draft` with `decided_by: claude` added to the
+frontmatter.
+
 **Changing something approved?** If this run would change an approved file (`status:
 approved`) and the designer hasn't said they're sure, ask once before drafting: "Change it
 now, or try it as an idea first?" Idea → hand over to the `idea` procedure. Not for drafts,

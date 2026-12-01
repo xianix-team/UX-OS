@@ -11,6 +11,11 @@ This is design work, not observation: it belongs to Part B, after a driver alrea
 (a `new-feature-mapping`, or a `to-be-solved` item with `response_type: journey-improvement`
 or `journey-redesign`).
 
+**Auto mode.** When the `idea` procedure runs this step in auto mode, follow its gate
+table instead of stopping: take your recommendation, record it on the idea's decision list,
+and save inside the idea's folder as `status: draft` with `decided_by: claude` added to the
+frontmatter.
+
 **Changing something approved?** If this run would change an approved file (`status:
 approved`) and the designer hasn't said they're sure, ask once before drafting: "Change it
 now, or try it as an idea first?" Idea → hand over to the `idea` procedure. Not for drafts,
