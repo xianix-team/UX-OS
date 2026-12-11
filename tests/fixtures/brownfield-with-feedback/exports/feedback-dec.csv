@@ -1,0 +1,9 @@
+date,name,email,channel,rating,comment
+2026-12-01,Anna Berg,anna.berg@example.com,support,2,"Please add a way to see only my own tasks, the list is too long"
+2026-12-02,Tom Okafor,tom.okafor@example.com,support,2,"The assignee dropdown is massive, I can never find my colleague"
+2026-12-02,Mia Lund,mia.lund@example.com,app review,3,"Let me assign a task to two people please. Also a calendar view of due dates would be great"
+2026-12-03,Raj Patel,raj.patel@example.com,support,1,"I was assigned three tasks yesterday and never got any email about them"
+2026-12-04,Sofie Haugen,sofie.haugen@example.com,app review,5,"Love it, simple and quick!"
+2026-12-05,Lars Eide,lars.eide@example.com,support,2,"Your price went up again, too expensive for a team of 4"
+2026-12-06,Ola Nordmann,ola.n@example.com,app review,3,"the thing with the dots is weird"
+2026-12-07,Kim Svensson,kim.s@example.com,support,2,"Searching for a person when assigning takes forever, so many names"

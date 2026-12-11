@@ -1,6 +1,6 @@
 # Spec: `/uxos:feedback` — triage user feedback against the model
 
-Status: **proposed**, not built.
+Status: **built** on this branch (see CHANGELOG, Unreleased).
 Branch: `spec/feedback-triage`.
 
 ## Why

@@ -24,12 +24,12 @@ below depends on how the candidates were found — `user-group` when derived fro
 ## Pain points, goals & needs — by user group
 
 ### UG1 — <group name>
-| # | Pain / goal / need | Source PRBs | To be solved? | Response type |
+| # | Pain / goal / need | Source PRBs / FB | To be solved? | Response type |
 |---|---|---|---|---|
-| 1 | <one line> | PRB-<ids> | yes / no / defer / needs-verification | <content-fix / pattern-adjustment / journey-improvement / journey-redesign / new-feature / escalate> |
+| 1 | <one line> | PRB-<ids> and/or FB-<ids> (n) | yes / no / defer / needs-verification | <content-fix / pattern-adjustment / journey-improvement / journey-redesign / new-feature / escalate> |
 
 ### UG2 — <group name>
-| # | Pain / goal / need | Source PRBs | To be solved? | Response type |
+| # | Pain / goal / need | Source PRBs / FB | To be solved? | Response type |
 |---|---|---|---|---|
 
 <!-- GROUPING: theme — use this block instead when grouping: theme (greenfield) -->

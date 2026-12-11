@@ -30,6 +30,7 @@ Runs load only this repo's plugin: MCP servers from your own setup are switched 
 | `greenfield-after-init/` | a made-up holiday-cabin booking site: product context, a reviewed domain study, user groups, two personas |
 | `greenfield-after-tbs/` | the same, plus an approved to-be-solved list |
 | `greenfield-after-journeys/` | the same, plus a feature map and one approved journey |
+| `brownfield-with-feedback/` | a small brownfield model (TidyTasks: blueprint, J1, one problem, a to-be-solved list with one item decided no) and `exports/feedback-dec.csv` with fake names and emails, one comment per verdict |
 | `greenfield-with-idea/` | the same as after-journeys, plus one undecided idea (`split-payment`) with a flagged blueprint node and to-be-solved row, a journey, a screen spec and a mockup record; and one auto-mode idea (`stay-reminders`) with held shared entries, a decision list, and `decided_by: claude` files |
 | `brownfield-improve/` | a made-up team to-do app being improved: product context, one existing journey, patterns |
 

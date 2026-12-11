@@ -651,7 +651,50 @@ screen spec or the design system until you confirm the choice; then `/uxos:desig
 
 ---
 
-## 12. Working as a team
+## 12. User feedback — sort it against the model
+
+When you get a batch of user feedback (app reviews, support tickets, survey or NPS comments,
+a list of requests), hand it to uxos:
+```
+/uxos:feedback feedback-december.csv
+```
+or just say "here's some user feedback" and attach or paste it. Importing a file that looks
+like feedback with `/uxos:import` also asks: triage it, or keep it as a reference?
+
+1. **Intake.** uxos asks where it came from, confirms which column holds what, and **removes
+   personal data** (names, emails, account ids) before anything is saved; people become
+   codes like `U4`. Keep the raw file outside `uxos/`. Each message is split into single
+   points (`FB-41`, `FB-42`…), in the users' exact words.
+2. **Verdicts.** Each point is checked against what uxos already knows (the feature map,
+   journeys, problems, to-be-solved, ideas, business rules, earlier feedback) and gets a
+   verdict with the reason:
+
+   | Verdict | Means |
+   |---|---|
+   | new feature | the product doesn't do it |
+   | improvement | an existing journey or screen falls short |
+   | already known | it's already a problem, a to-be-solved item, or an idea; adds to its count |
+   | already exists | the product does this; they didn't find it (treated as an improvement) |
+   | bug | the product doesn't do what its spec says |
+   | against a decision | you decided against it before; you choose whether to reopen it |
+   | not for us | off-topic, praise, or a user group out of scope; kept with the reason |
+   | unclear | needs a follow-up question |
+
+   Repeats are grouped with a count. Big batches (more than about 50 points) are grouped
+   into themes first.
+3. **You decide.** Accept, change, split or merge each verdict; bulk-accept the obvious
+   ones.
+4. **Queued, not started.** What you approve goes into the problems register, the
+   to-be-solved list (as undecided candidates), or a bugs list for developers, with the
+   `FB` ids attached. You pick it up from there through the normal steps.
+
+Every point is kept in `uxos/feedback/register.md`, so the next batch can say "already
+reported 14 times since October", and you can trace any journey back to the feedback behind
+it. `/uxos:status` shows a feedback line.
+
+---
+
+## 13. Working as a team
 
 `uxos/` is a folder of plain files in your project, so the team shares it through git like
 any other files.
@@ -699,6 +742,7 @@ writes nothing.
 | `/uxos:requirements <journey>` | dev handoff: Units (Who/Why/What/How + acceptance criteria), folding in screen specs, edge cases, UX issues |
 | `/uxos:crazy8 <journey> <screen>` | optional: eight different directions for a screen that isn't working — as a workshop or by AI — grey-box, pick one, nothing applied until you confirm |
 | `/uxos:idea [idea]` | a rough idea taken as far as mockups through the normal steps, saved in `uxos/rough-ideas/` and flagged `idea:`; no edge cases, Units, or dev handoff until you go ahead — or park or discard it |
+| `/uxos:feedback [file]` | triage user feedback against the model: personal data removed, a verdict per point with the reason, approved items queued (never started), a running register across batches |
 | `/uxos:screen-spec <journey>` | per-screen spec — entry points, sub-actions, controls, nav updates, states |
 | `/uxos:figma-library` | build/update the Figma design system bottom-up by atomic level, confirmed stage by stage (run once) |
 | `/uxos:code-library` | build/extend the design system in code bottom-up, confirmed level by level (run once before the first code handoff) |
