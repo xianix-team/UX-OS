@@ -28,7 +28,27 @@ with their `FB` ids, and wait there like any other work. A running register keep
 ever received and what happened to it, so the next batch can say "already reported, now 14
 times".
 
-## Where it lives
+## How it starts
+
+1. **The command.** `/uxos:feedback <file, folder, or pasted text>`. With nothing after it,
+   ask for the feedback, or offer to carry on with a batch whose verdict gate isn't finished.
+2. **Plain words.** No command needed when someone hands over feedback: "here's some user
+   feedback", "analyse these reviews", "we got these support tickets", "NPS comments from
+   Q4". A line in the hook (`skill-first.sh`) and the orchestration routing table send these
+   to `feedback-triage`, the same way "what if…" starts an idea.
+3. **A file that looks like feedback.** When `/uxos:import` (or any step that is handed a
+   document) meets a file that reads like user feedback (many short comments from different
+   people, ratings, review or ticket text), ask once before classifying it:
+
+   > This looks like user feedback (about 120 comments). Triage it against the model, or
+   > keep it as a reference document?
+
+   Triage runs `feedback-triage` on it; reference imports it as today. Without this,
+   feedback would be filed as an ordinary source and never looked at. Ask once per file.
+4. **Reminders.** `/uxos:status` shows a feedback line: batches so far, points queued, unclear
+   points waiting. `next-steps` mentions open unclear points and queued items not yet picked
+   up. It never asks whether there is new feedback: uxos can't know until it's given some.
+
 
 ```
 uxos/feedback/
@@ -207,6 +227,10 @@ are in plain words; ids are shown but not required to follow along.
 - `method/templates/to-be-solved.md`: `user-feedback` driver; `FB-<ids>` allowed as source.
 - `method/orchestration.md`: routing row ("user feedback, reviews, support tickets, NPS
   comments" → `feedback-triage`); the data handling rule shared with `user-validation`.
+- `plugin/hooks/skill-first.sh`: a line sending feedback handed over in plain words to the
+  feedback skill.
+- `import-artifacts` and `plugin/commands/import.md`: the "triage it, or keep it as a
+  reference?" question for files that read like user feedback.
 - `next-steps` and `/uxos:status`: a feedback line (batches, queued, open unclear points).
 - `code-sync`: when an item with `FB` ids is built, set those register rows to `done`.
 - `user-validation`: may offer `User-reported` problems as bets.
@@ -214,6 +238,8 @@ are in plain words; ids are shown but not required to follow along.
 - `scripts/check.sh`: nothing new expected.
 - `tests/smoke.py`, with a new made-up fixture `brownfield-with-feedback` (a small model
   plus a feedback csv with fake names and emails):
+  - feedback handed over in plain words starts triage without the command;
+  - `/uxos:import` on a feedback file asks "triage or reference" before importing;
   - names and emails never reach `uxos/`;
   - nothing is written before the verdict gate;
   - a request for something that exists is called "Already exists", not "New feature";
