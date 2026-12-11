@@ -50,6 +50,10 @@ there's no existing journey to merely adjust) — the designer chooses.
 Non-blocking: if the designer wants to solve something with no validated problem behind it,
 allow it — record `driver: stakeholder-unvalidated` on the item.
 
+Rows queued by `feedback-triage` carry `driver: user-feedback` and their `FB` ids and count,
+and arrive as `needs-verification`. Decide them here like any other candidate; the count is
+evidence of demand, not a decision.
+
 ## Output
 `uxos/to-be-solved.md` from the template, `grouping` set:
 - Business Goals + Compliances blocks.

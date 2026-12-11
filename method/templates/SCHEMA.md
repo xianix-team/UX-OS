@@ -59,7 +59,22 @@ below the frontmatter follow each template.
 | `design-record` | `design-records/<journey-id>.md`, `design-records/design-system.md`, `design-records/code-library.md` | the designer's working record, not for developers (their handoff is `requirements`);  `target`: figma \| code \| claude-design; links out to the Figma file, branch, or `claude_design_url`; revision log for canvases |
 | `open-questions` | `open-questions.md` | — |
 | `new-feature-mapping` | `feature-mapping/<slug>.md` | `driver` + `source_problem` + touchpoints → journey steps |
+| `feedback-triage` | `feedback/<date>-<source>/triage.md` | one batch of user feedback: intake (personal data removed, column mapping, splits), verdict per entry with reason and confidence, what each approved entry was queued as, follow-ups, and every point's exact words |
+| `feedback-register` | `feedback/register.md` | every `FB-<n>` point across batches → verdict, where it went (PRB, to-be-solved row, BUG, idea), state queued / in progress / done / closed / open |
+| `feedback-bugs` | `feedback/bugs.md` | `BUG-<n>` rows for developers: what users said, what should happen and the journey step, screen spec or AC that says so |
 | `idea` | `rough-ideas/<name>/idea.md` (+ `feature-mapping.md`, `journeys/`, `screen-specs/`, `design-records/`, `design-prompts/`, `mockup.html` in the same folder) | the person's own words; `state` exploring / parked / going-ahead / adopted / discarded; every entry it flagged in shared files (with the old text), overlaps with other ideas, components drawn but not added, and in auto mode the decision list (§8). Its journeys use ids `<name>-J<n>` until go ahead. Read by nothing outside the `idea` procedure |
+
+## Feedback ids and labels
+
+- `FB-<n>`: one point of user feedback, unique across batches (numbering continues from
+  `feedback/register.md`). Travels as a source on problems rows, to-be-solved rows, feature
+  mappings and bugs.
+- `driver: user-feedback`: a to-be-solved item or feature mapping that exists because users
+  asked for it. Beside `user-pain`, `business-requirement`, `compliance`,
+  `stakeholder-unvalidated`.
+- Evidence `User-reported` (problems register): real users said it, nobody watched it
+  happen. Stronger than `Assumption`, weaker than `Observed`; counts as qualitative,
+  self-reported evidence for severity.
 
 ## The `idea:` flag
 

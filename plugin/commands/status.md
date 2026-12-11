@@ -18,6 +18,8 @@ Report the state of the `uxos/` model in the current working directory.
    - open questions: unresolved count
    - ideas (`uxos/rough-ideas/`): open / parked / waiting for a decision, any old (60+ days
      without activity) and any that overlap — kept separate from the real model's counts
+   - feedback (`uxos/feedback/`): batches, points queued / open (unclear or skipped) /
+     closed, bugs reported, and the most-reported open item
    - any obvious inconsistency (e.g. a key journey with no matrix; a `yes` to-be-solved item
      with no response type; PRBs with no matrix cross-ref)
 

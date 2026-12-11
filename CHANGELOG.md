@@ -8,6 +8,19 @@ versions fix them.
 
 ## [Unreleased]
 
+### Added
+- **`/uxos:feedback`: triage user feedback against the model.** Takes a batch in any format
+  (reviews, support tickets, survey or NPS comments), removes personal data, splits it into
+  single points (`FB-<n>`), and checks each against the blueprint, journeys, problems,
+  to-be-solved, ideas, business rules and earlier feedback. Each point gets a verdict with
+  the reason: new feature, improvement, already known, already exists, bug, against a
+  decision, not for us, unclear. The user approves or changes them; approved items are
+  queued (problems register, to-be-solved candidates, a bugs list) and never started.
+  `uxos/feedback/register.md` keeps every point across batches. Starts from the command,
+  from plain words ("here's some user feedback"), or when `/uxos:import` meets a feedback
+  file. New evidence label `User-reported` and driver `user-feedback`; `code-sync` marks
+  feedback done when its item is built. Spec in `docs/specs/feedback.md`.
+
 ## [0.37.0] — 2026-12-01
 
 ### Added
