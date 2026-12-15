@@ -87,6 +87,13 @@ on?" interaction model.
    and `rough-ideas/` in every other check above and below (missing screen specs, Units,
    stale files, competitor rows).
 
+   **Feedback:** if `uxos/feedback/` exists: a batch still `status: draft` → gap slot: finish
+   its verdicts with `/uxos:feedback`; `open` points (unclear or skipped) → mention the
+   count; queued items not yet decided at G2 → usual slot: `/uxos:to-be-solved`, and new
+   `User-reported` problems with no discussion → `problem-discussion`. Never ask whether
+   there is new feedback; uxos can't know until it's given some. Feedback rows are
+   evidence: when ranking queued work, an item's count may raise it, never decide it.
+
    **Change impact:** if the designer mentions a client-requested visual change (a colour,
    font, spacing, a component), suggest `/uxos:impact "<change>"` before any library or
    design edit. If an impact report has `decision: pending`, list it in the gap slot.

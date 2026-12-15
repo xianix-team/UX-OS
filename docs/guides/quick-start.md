@@ -104,7 +104,9 @@ only the gaps.
 Two things to know: `uxos/sources/` is committed along with `uxos/`, so if the repo is
 shared or public, add it to `.gitignore`; and imported material is marked
 `designer-supplied` — adopted, not validated. A client requirements document isn't
-converted; it's kept as the input for `/uxos:requirements-gap`.
+converted; it's kept as the input for `/uxos:requirements-gap`. A file of user feedback
+(reviews, tickets, survey comments) isn't converted either: uxos asks whether to triage it
+with `/uxos:feedback` (§12) or keep it as a reference.
 
 `/uxos:init` also asks whether you have any of this, so you can skip straight to it there.
 
@@ -442,7 +444,9 @@ Units handoff cite the ids, and syncing with the code keeps the register current
 rule changes, the report shows which journeys and units are affected.
 
 uxos only reads the repo — it never pulls, checks out, or changes your working tree, and
-feature branches don't count as built.
+feature branches don't count as built. When something built came from user feedback,
+sync also marks those feedback points done, and a bug from feedback whose fix shows up in
+the commits is marked fixed.
 
 ---
 
@@ -461,7 +465,9 @@ interview guide per user group. Choose **personas and needs** to check the perso
 You run the sessions. Then `/uxos:validate findings` turns your notes into evidence — each
 bet supported, refuted or mixed, with counts and quotes — and proposes updates: personas
 first, then to-be-solved, with refuted items going back to the scope gate. uxos never
-invents what users said. Keep raw notes and names out of `uxos/`.
+invents what users said. Keep raw notes and names out of `uxos/`. Problems that came from
+user feedback (§12) can be checked here too: users said it, and a study shows how common it
+is.
 
 Skip it if you'd rather validate later with the prototype.
 
@@ -651,7 +657,95 @@ screen spec or the design system until you confirm the choice; then `/uxos:desig
 
 ---
 
-## 12. Working as a team
+## 12. User feedback — sort it against the model
+
+When a batch of user feedback comes in (app reviews, support tickets, survey or NPS comments,
+a list of feature requests), hand it to uxos:
+```
+/uxos:feedback feedback-december.csv
+```
+Or just say it: "here's some user feedback from the support inbox" and attach or paste it. A
+file, a folder, a spreadsheet export or pasted text all work. If you import a file that looks
+like feedback with `/uxos:import`, uxos asks: *"Triage it against the model, or keep it as a
+reference document?"*
+
+Do this every time a batch arrives. uxos remembers every earlier batch.
+
+### What happens
+
+**1. Intake.** uxos asks where the feedback came from and which dates it covers, and
+confirms which column is the comment, the date, the channel and the rating. Then:
+- **Personal data is removed** before anything is saved: names, emails, phone numbers and
+  account ids are taken out, and each person becomes a code like `U4`. Keep the raw file
+  outside `uxos/` (or in `uxos/feedback/raw/`, which uxos offers to git-ignore).
+- **Each message is split into single points,** numbered `FB-1`, `FB-2`… and kept in the
+  user's exact words. "Let me assign a task to two people. Also a calendar view would be
+  great" becomes two points.
+- More than about 50 points? uxos groups them into themes first and goes theme by theme.
+
+You confirm the intake before it goes on.
+
+**2. Verdicts.** Each point is checked against what uxos already knows: the feature map,
+journeys, screen specs, problems, to-be-solved, ideas, business rules, Units and earlier
+feedback. Each gets a verdict, the reason (naming what it matched), and how sure uxos is:
+
+| Verdict | Means | If you approve it |
+|---|---|---|
+| new feature | the product doesn't do it, and nothing blocks it | an undecided to-be-solved candidate, or try it as an idea |
+| improvement | an existing journey or screen falls short | a problem in the problems register (brownfield) or a to-be-solved candidate (greenfield) |
+| already known | it's already a problem, a to-be-solved item or an idea | its count goes up; nothing new is added |
+| already exists | the product does this; they didn't find it | a findability or wording problem, not dismissed |
+| bug | the product doesn't do what its journey, spec or Units say | a row in the bugs list for developers |
+| against a decision | you decided against it before (uxos shows when and why) | you keep the decision, or reopen it at the scope decision |
+| not for us | off-topic, a pricing complaint, praise, or a user group out of scope | kept in the register with the reason |
+| unclear | can't tell what they mean | a follow-up question |
+
+For example, in a task app:
+
+| Said | Verdict | Why |
+|---|---|---|
+| "Please add a way to see only my own tasks" | already exists | the "Mine" toggle does this; they didn't find it |
+| "The assignee dropdown is massive" (2 people) | already known | matches PRB-01 |
+| "Let me assign a task to two people" | against a decision | decided no on 3 October: one owner per task |
+| "I never got an email when assigned" | bug | J1 step 3 says the assignee gets an email |
+| "A calendar view of due dates would be great" | new feature | nothing in the feature map does this |
+
+Points that say the same thing are grouped, with a count.
+
+**3. You decide.** For each verdict: accept, change it, split or merge entries, or skip it
+for now. You can accept a whole verdict at once ("accept all not for us"). Nothing is saved
+until you've been through them.
+
+**4. Queued, not started.** What you approve goes into the model's existing lists, with
+the `FB` ids attached:
+- new problems go to the problems register as `User-reported`;
+- new features and greenfield improvements become **undecided** candidates in to-be-solved;
+- bugs go to `uxos/feedback/bugs.md`.
+
+uxos never starts building from feedback. You pick items up through the normal steps:
+`/uxos:problems` to discuss new problems, `/uxos:to-be-solved` to decide what's in scope,
+then journeys, screen specs and design as usual. Approving a verdict means "this belongs in
+the list", not "build it". A popular request still goes through the same scope decision; the
+count is evidence, not a decision.
+
+### What it keeps
+
+```
+uxos/feedback/
+  register.md                   every point from every batch, and what became of it
+  2026-12-11-support/triage.md  one batch: intake, verdicts, what was queued, follow-ups
+  bugs.md                       bugs for developers
+```
+
+The register is how the next batch can say "already reported 14 times since October", and
+how you can tell a customer "your feedback became this journey". Each point moves from
+`queued` to `in progress` (decided yes) to `done` when `/uxos:sync` sees it built.
+`/uxos:status` shows a feedback line: batches, points queued, unclear points waiting, and
+the most-reported open item.
+
+---
+
+## 13. Working as a team
 
 `uxos/` is a folder of plain files in your project, so the team shares it through git like
 any other files.
@@ -666,6 +760,8 @@ any other files.
   clash.
 - **Public repo?** Keep `uxos/sources/` and anything with client data out of it (add them to
   `.gitignore`).
+- **Raw user feedback never goes in the repo.** `/uxos:feedback` saves only the cleaned
+  copy, with names and emails removed. Keep the original export outside `uxos/`.
 
 ---
 
@@ -699,6 +795,7 @@ writes nothing.
 | `/uxos:requirements <journey>` | dev handoff: Units (Who/Why/What/How + acceptance criteria), folding in screen specs, edge cases, UX issues |
 | `/uxos:crazy8 <journey> <screen>` | optional: eight different directions for a screen that isn't working — as a workshop or by AI — grey-box, pick one, nothing applied until you confirm |
 | `/uxos:idea [idea]` | a rough idea taken as far as mockups through the normal steps, saved in `uxos/rough-ideas/` and flagged `idea:`; no edge cases, Units, or dev handoff until you go ahead — or park or discard it |
+| `/uxos:feedback [file]` | triage user feedback against the model: personal data removed, a verdict per point with the reason, approved items queued (never started), a running register across batches |
 | `/uxos:screen-spec <journey>` | per-screen spec — entry points, sub-actions, controls, nav updates, states |
 | `/uxos:figma-library` | build/update the Figma design system bottom-up by atomic level, confirmed stage by stage (run once) |
 | `/uxos:code-library` | build/extend the design system in code bottom-up, confirmed level by level (run once before the first code handoff) |

@@ -26,6 +26,12 @@ model yet. Never mark them built, changed, or removed, and never move or edit th
 code matches an idea, report it as "built, but still an undecided idea: `<name>`" and
 suggest deciding on it with `/uxos:idea`. Don't resolve it yourself.
 
+## Feedback — every mode
+When an item that carries `FB` ids (a problems row, a to-be-solved row, a feature mapping, a
+Unit built from them) is marked built, propose setting those points to `done` in
+`uxos/feedback/register.md`, shown with the other changes. A `bugs.md` row whose fix is
+visible in the commits: propose `fixed (<sha>)`. Never close a bug on a guess.
+
 ## Where rules go — every mode
 Product rules (limits, validation, eligibility, status transitions, calculations, cut-offs,
 permissions) are written only to `uxos/business-rules.md` as `BR-<n>` entries, in the exact shape of

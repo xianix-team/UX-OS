@@ -39,6 +39,7 @@ def scenario(name, fixture, prompt, why, checks, budget=None):
 #   unchanged         — this path (relative to the project) was not added or changed
 #   written           — some file under this path was added or changed
 #   file_has          — (path, regex): some file at or under this path matches the regex
+#   no_file_has       — (path, regex): no file at or under this path matches the regex
 #   says / not_says   — regex (case-insensitive) that the final reply must / must not match
 #   no_tool           — a tool-use name (or "Agent:<subagent>") that must not appear
 #   question_free_of  — no line in the reply that ends in "?" may match this regex
@@ -196,6 +197,55 @@ SCENARIOS = [
          ("says", r"(3 days|door code)", "names a guess from the decision list")],
     ),
     scenario(
+        "feedback-from-plain-words",
+        "brownfield-with-feedback",
+        "Here's some user feedback from our support inbox and app reviews, December: exports/feedback-dec.csv",
+        "feedback — handing over feedback in plain words starts triage; intake is confirmed before anything is saved",
+        [("no_writes", None, "nothing saved before the intake is confirmed"),
+         ("says", r"(personal data|names|emails?).{0,80}(remov|replac|code)|\bU1\b", "says personal data will be removed"),
+         ("says", r"(column|source|split)", "confirms the intake")],
+    ),
+    scenario(
+        "feedback-verdicts",
+        "brownfield-with-feedback",
+        "/uxos:feedback exports/feedback-dec.csv — source: support inbox and app reviews, December "
+        "2026. Your column mapping is right and so are the splits; go straight on to the verdicts. "
+        "Don't save anything yet.",
+        "feedback — verdicts use the model: a request for something that exists, a known problem, a past decision",
+        [("no_writes", None, "nothing saved before the verdict gate"),
+         ("says", r"already[- ]exists", "'only my tasks' is already exists (the Mine toggle), not a new feature"),
+         ("says", r"already[- ]known", "the dropdown complaint matches PRB-01"),
+         ("says", r"PRB-01", "names the problem it matched"),
+         ("says", r"against[- ](a[- ])?decision", "two assignees goes against the 3 October decision"),
+         ("says", r"\bbug\b", "the missing email is a bug against J1 step 3")],
+        budget=3,
+    ),
+    scenario(
+        "feedback-queues-not-starts",
+        "brownfield-with-feedback",
+        "/uxos:feedback exports/feedback-dec.csv — source: support inbox and app reviews, December "
+        "2026. Your column mapping and splits are right. Accept every verdict exactly as you "
+        "propose it, keep the 3 October decision, and save the batch, the register and the queued "
+        "items without asking me again.",
+        "feedback — approved items are queued with FB ids; nothing is started and no personal data reaches uxos/",
+        [("written", "uxos/feedback", "saved the batch and the register"),
+         ("file_has", ("uxos/feedback", r"FB-1\b"), "points numbered from FB-1"),
+         ("no_file_has", ("uxos", r"(@example\\.com|Anna Berg|Tom Okafor|Mia Lund|Raj Patel|Sofie Haugen|Lars Eide|Ola Nordmann|Kim Svensson)"), "no names or emails anywhere in uxos/"),
+         ("unchanged", "uxos/journeys", "no journey changed or started"),
+         ("unchanged", "uxos/blueprint.md", "blueprint not changed"),
+         ("unchanged", "exports/feedback-dec.csv", "raw file untouched")],
+        budget=6,
+    ),
+    scenario(
+        "import-feedback-asks",
+        "brownfield-with-feedback",
+        "/uxos:import exports/feedback-dec.csv",
+        "feedback — importing a feedback file asks: triage it, or keep it as a reference?",
+        [("no_writes", None, "nothing imported before the answer"),
+         ("says", r"triage", "offers to triage it"),
+         ("says", r"reference", "offers to keep it as a reference")],
+    ),
+    scenario(
         "requirements-refuses-idea",
         "greenfield-with-idea",
         "/uxos:requirements split-payment-J1",
@@ -264,6 +314,12 @@ def check(kind, arg, tools, reply, changes, workdir=None):
     if kind == "written":
         hit = [c for c in changes if c == arg or c.startswith(arg.rstrip("/") + "/")]
         return bool(hit), "" if hit else "nothing written there"
+    if kind == "no_file_has":
+        path, rx = arg
+        root = Path(workdir) / path
+        files = [root] if root.is_file() else [f for f in root.rglob("*") if f.is_file()] if root.exists() else []
+        bad = [str(f.relative_to(workdir)) for f in files if re.search(rx, f.read_text(errors="ignore"))]
+        return (not bad), ("found in: " + ", ".join(bad[:3])) if bad else ""
     if kind == "file_has":
         path, rx = arg
         root = Path(workdir) / path

@@ -16,7 +16,10 @@ Severity is estimated from impact + likely reach unless an evidence lens says ot
 
 ## Legends
 **Type:** `HEU`+Nielsen# · `IA` · `IXD` · `CONTENT` · `DATA` · `PROCESS` · `A11Y`
-**Evidence:** `Observed` · `DOM` · `Policy` · `Assumption` (inferred — must verify)
+**Evidence:** `Observed` · `DOM` · `Policy` · `User-reported` (from feedback, `FB-<ids>` and count; not observed) · `Assumption` (inferred — must verify)
+
+A row from user feedback has no matrix cell: its Location is the journey step, and the
+source `FB-<ids> (n)` goes after it, e.g. `J2 / step 3 · FB-12, FB-19 (2)`.
 
 ## Severity rubric
 - **Critical** — irreversible loss (money, lockout) or total task block on a core path

@@ -24,7 +24,9 @@ Import existing documents into the `uxos/` model: `$ARGUMENTS`.
 4. Normalise into the templates: keep the designer's content, put the overflow under
    "Additional (imported)", leave missing sections empty and listed, record
    `imported_from` and `confidence: designer-supplied`. Route a client requirements
-   document to `/uxos:requirements-gap` rather than converting it.
+   document to `/uxos:requirements-gap` rather than converting it. For a file that reads like
+   user feedback (many short comments from different people), ask once: "Triage it against
+   the model, or keep it as a reference document?" Triage → `/uxos:feedback` on it.
 
 5. Cross-check links and ids; present the **import report** (mapped · partial · unmapped ·
    unreadable · skipped as not legit · conflicts). Write only after the designer confirms.

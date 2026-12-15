@@ -53,6 +53,7 @@ skips all of them and drifts out of the product's scope.
 | a new or changed journey | `journey-design`, then `edge-case-analysis` (suggested) |
 | screen specs | `screen-specification` |
 | a screen that isn't working — explore eight different directions, Crazy 8s, a sketching workshop | `crazy8` (`/uxos:crazy8`, optional) |
+| user feedback to sort through: reviews, support tickets, survey or NPS comments, "here's some user feedback" | `feedback-triage` (`/uxos:feedback`) |
 | a rough idea taken as far as mockups without it becoming part of the product, "what if…", "just an idea" | `idea` (`/uxos:idea`) |
 | user stories, units, dev handoff | `requirements-drafting`; client doc cross-check: `requirements-gap-analysis` |
 | visual direction (greenfield, or a brownfield revamp), a mood board, style tiles | `design-direction` |
@@ -433,6 +434,12 @@ procedures in full, but is saved in `uxos/rough-ideas/<name>/`, and what it adds
 flagged entries and everything in `rough-ideas/` unless it is running for the `idea`
 procedure. An idea never reaches Units, code-sync, promote-to-code, or the design system
 until the user chooses to go ahead with it after seeing the mockups.
+
+**Feedback is evidence, not work.** User feedback handed over in any form goes to
+`feedback-triage`. Its personal data is removed before anything is written under `uxos/`
+(the same rule as `user-validation`), each point keeps the user's exact words, and approved
+verdicts are only **queued** in the model (problems register, to-be-solved candidates, a bugs
+list). Feedback never starts a procedure or changes approved work by itself.
 
 **When to offer an idea.** Two triggers, nothing else:
 - the designer floats one in plain words ("what if…", "I have an idea", "just a thought",

@@ -50,6 +50,7 @@ several artifacts; several documents can feed one.
 | prioritised problem / requirement list | `to-be-solved.md` |
 | style guide, design-system docs, tokens | `patterns.md` |
 | brand guidelines (greenfield) | `design-direction.md` stage 0, *already fixed* |
+| **user feedback**: many short comments from different people (reviews, support tickets, survey or NPS free text, feature requests) | *not converted*. Ask once: "This looks like user feedback (about <n> comments). Triage it against the model, or keep it as a reference document?" Triage → hand it to `feedback-triage` (personal data is removed there, before anything is copied). Reference → import as reference material, as today |
 | interviews, survey results, analytics exports | the **matrix evidence rows** (user tests & interviews, behaviour/analytics) — the rows uxos otherwise leaves empty |
 | a **client requirements document** (functional/non-functional) | *not converted* — kept as the input for `requirements-gap-analysis` |
 | screenshots, recordings, code, API specs | reference material for `context-extract` |

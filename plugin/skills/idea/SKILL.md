@@ -255,6 +255,8 @@ Discarded and adopted ideas are left out unless asked for.
 - Auto mode is offered only when starting an idea, and never chosen for the user.
 - Only the main conversation writes. A helper may research or read, never write.
 - **Ideas are one-way.** They read the real model; nothing in the real model reads them.
+  One exception: `feedback-triage` may say a point matches an open idea, and on a yes adds a
+  line to the idea's log (§7). It never changes anything else in the idea.
   Other procedures skip anything flagged `idea:` and everything in `uxos/rough-ideas/`
   unless they are running for this procedure.
 - Never decide for the user. Go ahead, park and discard are theirs.

@@ -37,7 +37,9 @@ Ask, in one block:
 - **Scope:** `needs` (the to-be-solved items) or `personas-and-needs` (also check that the
   persona segments are real). On greenfield, personas built without research are as much an
   assumption as the items on them — recommend `personas-and-needs` there.
-- **Items:** default to to-be-solved rows marked `yes` or `needs-verification`; on
+- **Items:** default to to-be-solved rows marked `yes` or `needs-verification`, and
+  `User-reported` problems from feedback (users said it; a study can check how common it
+  is); on
   add-feature, also the driver in `feature-mapping/<slug>.md`. The designer can narrow it.
 - **User groups:** which groups are in the study. A group itself is checked only if the
   designer marks it uncertain.

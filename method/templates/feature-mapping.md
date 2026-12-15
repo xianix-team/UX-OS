@@ -3,7 +3,7 @@ artifact: new-feature-mapping
 project: <slug>
 feature: <feature name>
 status: draft
-driver: <user-pain | business-requirement | compliance | stakeholder-unvalidated>
+driver: <user-pain | business-requirement | compliance | stakeholder-unvalidated | user-feedback>
 source_problem: <PRB-id or "stakeholder request">
 response_type: new-feature
 ---
