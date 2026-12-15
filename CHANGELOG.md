@@ -8,6 +8,8 @@ versions fix them.
 
 ## [Unreleased]
 
+## [0.38.0] — 2026-12-15
+
 ### Added
 - **`/uxos:feedback`: triage user feedback against the model.** Takes a batch in any format
   (reviews, support tickets, survey or NPS comments), removes personal data, splits it into
@@ -526,7 +528,8 @@ right and the arrangement wrong, because nothing in the model said *where* thing
 - `/uxos:edge-cases`, `/uxos:requirements`, `/uxos:screen-spec`.
 - `docs/quick-start.md`.
 
-[Unreleased]: https://github.com/xianix-team/UX-OS/compare/v0.37.0...HEAD
+[Unreleased]: https://github.com/xianix-team/UX-OS/compare/v0.38.0...HEAD
+[0.38.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.38.0
 [0.37.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.37.0
 [0.36.1]: https://github.com/xianix-team/UX-OS/releases/tag/v0.36.1
 [0.36.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.36.0
