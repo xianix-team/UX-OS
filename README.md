@@ -71,7 +71,7 @@ journeys, patterns    (optional)            business rules               require
 | Stage | Commands |
 |---|---|
 | Set up | `/uxos:init` · `/uxos:import` · `/uxos:status` |
-| Brownfield analysis | `/uxos:journeys` · `/uxos:matrix <J>` · `/uxos:patterns` · `/uxos:problems` |
+| Brownfield analysis | `/uxos:journeys` · `/uxos:matrix <J>` (all 22 checkpoints of the NN/g heuristic workbook, with a coverage table) · `/uxos:patterns` · `/uxos:problems` |
 | Greenfield, in order | `/uxos:to-be-solved` · `/uxos:competitors` (optional) · `/uxos:blueprint` · `/uxos:journey-design` · `/uxos:screen-spec` · `/uxos:design-direction` (also for a revamp; mood board, style tiles, works for non-designers) · `/uxos:patterns` |
 | Scope | `/uxos:to-be-solved` · `/uxos:competitors` (optional) · `/uxos:validate` (optional) · `/uxos:feature-mapping <feature>` · `/uxos:blueprint` |
 | Solve | `/uxos:journey-design <J>` · `/uxos:edge-cases <J>` · `/uxos:screen-spec <J>` · `/uxos:crazy8 <J> <screen>` (optional) |

@@ -55,6 +55,14 @@ for t in $(grep -ohE '\{\{TEMPLATES\}\}/[a-z-]+\.md' method/procedures/*.md | se
   [ -f "method/templates/$t" ] || bad "a procedure references templates/$t, which doesn't exist"
 done
 
+echo "==> heuristic checkpoint ids are unique and every one mentioned exists"
+ids=$(grep -oE '^\| HEU-[0-9]+\.[0-9]+ ' method/templates/heuristics.md | sed 's/^| //; s/ $//')
+dups=$(printf '%s\n' "$ids" | sort | uniq -d)
+[ -z "$dups" ] || bad "duplicate checkpoint ids in method/templates/heuristics.md: $dups"
+for h in $(grep -rohE 'HEU-[0-9]+\.[0-9]+' method plugin/commands docs/guides README.md | sort -u); do
+  printf '%s\n' "$ids" | grep -qx "$h" || bad "$h is mentioned but isn't a checkpoint in method/templates/heuristics.md"
+done
+
 echo "==> referenced commands exist"
 for c in $(grep -ohE '/uxos:[a-z][a-z0-9-]*' method plugin/commands plugin/hooks README.md docs/guides -r | sed 's#/uxos:##' | sort -u); do
   [ -f "plugin/commands/$c.md" ] || bad "/uxos:$c is mentioned but plugin/commands/$c.md doesn't exist"

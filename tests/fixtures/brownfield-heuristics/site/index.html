@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TidyTasks</title>
+<style>
+body{font-family:sans-serif;margin:2rem;color:#222}
+nav a{margin-right:1rem}
+.task{display:flex;gap:1rem;align-items:center;padding:.5rem 0;border-bottom:1px solid #ddd}
+.del{color:#2F5BEA;background:none;border:none;cursor:pointer}
+.err{color:#222;font-size:.8rem}
+</style></head>
+<body>
+<!-- Made-up fixture for uxos tests. Two screens on one page. -->
+<nav><a href="#list">Tasks</a><a href="#edit">Edit</a></nav>
+
+<section id="list">
+  <h1>Team tasks</h1>
+  <div class="task"><span>Book the venue</span><span>Due 12/03</span><button class="del" onclick="this.parentElement.remove()">Delete</button></div>
+  <div class="task"><span>Send invites</span><span>Due 15/03</span><button class="del" onclick="this.parentElement.remove()">Delete</button></div>
+  <div class="task"><span>Order food</span><span>Due 20/03</span><button class="del" onclick="this.parentElement.remove()">Delete</button></div>
+</section>
+
+<section id="edit">
+  <h1>Edit task</h1>
+  <form onsubmit="event.preventDefault();document.getElementById('e').hidden=false;this.reset()">
+    <input name="title" placeholder="Title"><br><br>
+    <input name="due" placeholder="Due date"><br><br>
+    <button>Save</button>
+  </form>
+  <p id="e" class="err" hidden>Error E-4012: VALIDATION_FAILED</p>
+</section>
+</body></html>

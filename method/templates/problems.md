@@ -15,7 +15,7 @@ Severity is estimated from impact + likely reach unless an evidence lens says ot
 "Recommended direction" is a co-pilot proposal, not a chosen solution.
 
 ## Legends
-**Type:** `HEU`+Nielsen# · `IA` · `IXD` · `CONTENT` · `DATA` · `PROCESS` · `A11Y`
+**Type:** `HEU-<n>.<k>` (heuristic checkpoint, from `heuristics.md`) or `HEU-<n>` (whole heuristic) · `IA` · `IXD` · `CONTENT` · `DATA` · `PROCESS` · `A11Y`
 **Evidence:** `Observed` · `DOM` · `Policy` · `User-reported` (from feedback, `FB-<ids>` and count; not observed) · `Assumption` (inferred — must verify)
 
 A row from user feedback has no matrix cell: its Location is the journey step, and the
@@ -63,7 +63,7 @@ source `FB-<ids> (n)` goes after it, e.g. `J2 / step 3 · FB-12, FB-19 (2)`.
 | Low | 0 |
 
 ## Candidate routing (work branches by what was found)
-| Cluster | PRBs | Likely response type / objective |
+| Cluster (a shared cause, or one checkpoint failing in 3+ places) | PRBs | Likely response type / objective |
 |---|---|---|
 | <cluster> | <ids> | <content-fix / pattern-adjustment / journey-improvement / journey-redesign / new-feature / escalate> |
 
