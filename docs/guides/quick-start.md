@@ -394,24 +394,70 @@ Builds the UX Matrix for one journey — phases as columns, Nielsen heuristics +
 filled in automatically, evidence rows (analytics / business data / interviews) left for
 you to paste in if you have them.
 
-**Every heuristic is checked, point by point.** Under each of Nielsen's 10 heuristics, uxos
-checks the questions from the Nielsen Norman Group *Heuristic Evaluation Workbook*: 22
-checkpoints such as `HEU-3.4` "Undo and redo are supported" or `HEU-5.2` "Users are warned
-before risky actions". On every phase it can reach, each checkpoint gets one result:
+### Every heuristic, point by point
+
+Under each of Nielsen's 10 heuristics, uxos checks the questions from the Nielsen Norman
+Group *Heuristic Evaluation Workbook*: 22 checkpoints, each with an id you'll see in the
+findings.
+
+| Heuristic | Checkpoints |
+|---|---|
+| 1 Visibility of system status | `1.1` the design makes clear what state it's in · `1.2` feedback comes quickly after each action |
+| 2 Match with the real world | `2.1` users know the words it uses · `2.2` controls follow real-world conventions |
+| 3 User control and freedom | `3.1` go back a step · `3.2` ways out are easy to find · `3.3` cancel an action easily · `3.4` undo and redo |
+| 4 Consistency and standards | `4.1` industry and platform conventions · `4.2` visual treatments used consistently |
+| 5 Error prevention | `5.1` helpful constraints prevent slips · `5.2` a warning before risky actions |
+| 6 Recognition rather than recall | `6.1` important information stays visible · `6.2` help offered in context |
+| 7 Flexibility and efficiency | `7.1` accelerators (shortcuts on web and desktop, gestures on touch) · `7.2` personalisation |
+| 8 Aesthetic and minimalist design | `8.1` focus on the essentials · `8.2` no distracting, unnecessary elements |
+| 9 Recognise and recover from errors | `9.1` errors look like errors · `9.2` errors offer a way to fix them |
+| 10 Help and documentation | `10.1` help is easy to search · `10.2` help in context, when it's needed |
+
+The full wording is in `templates/heuristics.md` in the plugin.
+
+**On every phase it can reach**, each checkpoint gets one result:
 - **pass**: checked, no problem;
 - **issue**: a problem, which becomes a finding tagged with the checkpoint;
-- **n/a**: doesn't apply here (no undo needed on a read-only screen);
+- **n/a**: doesn't apply here (no undo needed on a read-only screen; gestures on a web app);
 - **not evaluable**: couldn't be checked (an error state it never saw, a screen behind a
   login). uxos never marks something "pass" that it didn't see.
 
-Then it asks "anything else under this heuristic?", so problems the workbook's questions
-don't cover (an error message full of codes, say) are still found, tagged with the
-heuristic, e.g. `HEU-9`.
+**Then, "anything else under this heuristic?"** The workbook's questions don't cover
+everything: an error message full of codes, or not knowing where you are, still matter.
+Problems found this way are tagged with the heuristic alone, e.g. `HEU-9`.
 
-The matrix starts with a **coverage table**: the 10 heuristics down the side, the phases
-across, and counts like "2 pass · 1 issue" in each cell. You can see at a glance what was
-checked and what wasn't. The full list of non-passing checkpoints is in an appendix. A
-matrix made before this offers to re-check itself the next time you update it.
+### What you get
+
+The matrix starts with a **coverage table**, so you can see at a glance what was checked:
+
+| Heuristic | P1 Task list | P2 Edit task |
+|---|---|---|
+| 1 Visibility of system status | 1 pass · 1 n.e. | 1 pass · 1 issue |
+| 3 User control and freedom | 2 pass · 1 n/a · 1 issue | 1 pass · 3 issue |
+| … | | |
+| **Checked** | 19 of 22 | 21 of 22 |
+
+(`n.e.` = not evaluable.) Then the findings, each tagged with its checkpoint:
+
+> **H3** (HEU-3.4 Undo and redo) — Deleting a task removes it at once, with no undo.
+> Sev: **high**. observed
+
+At the end, an appendix lists every checkpoint that didn't pass on each phase, with a short
+reason. Everything not listed passed.
+
+### Getting fewer "not evaluable"
+
+uxos can only check what it can see. To get more checkpoints checked:
+- give it a **test account** for screens behind a login (you sign in, it continues);
+- show it the **awkward states**: an error, an empty list, a slow upload. Screenshots of
+  them work too;
+- if it only has screenshots, include more than the happy path.
+
+The `General issues` part of the matrix says what would let the remaining checkpoints be
+checked.
+
+A matrix made before 0.38.0 has no coverage table. The next time you update it with
+`/uxos:matrix`, uxos offers to re-check it against the checkpoints.
 
 ```
 /uxos:problems
@@ -803,7 +849,7 @@ writes nothing.
 | `/uxos:import <path>` | adopt documents you already have (any format, file or folder) instead of recreating them |
 | `/uxos:init` | start a project, one plain question at a time: name, your role, new or existing, the idea in your words; then crawl inputs (existing) or research the domain (new); gate G1 (existing only) |
 | `/uxos:journeys` | brownfield — name + map the key journeys |
-| `/uxos:matrix <J>` | brownfield — UX matrix for one journey |
+| `/uxos:matrix <J>` | brownfield — UX matrix for one journey: the 22 NN/g heuristic checkpoints on every phase, with a coverage table |
 | `/uxos:patterns` | reverse-engineer (brownfield) or populate from design-direction (greenfield) |
 | `/uxos:problems` | brownfield — derive + critique the problems register |
 | `/uxos:to-be-solved` | scope gate — decide what to solve, set response types (runs problem-validation internally on greenfield) |
