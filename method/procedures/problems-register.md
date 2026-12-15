@@ -14,7 +14,10 @@ rows. Columns:
 - `severity` — Critical / High / Medium / Low, per the rubric in the template.
 - `summary` — one line, the defect (not the fix).
 - `location` — `J<n> / P<k> (jN:H#)` — journey, phase, and the source matrix cell.
-- `type` — `HEU-<n>` (Nielsen #), `IA`, `IXD`, `CONTENT`, `DATA`, `PROCESS`, `A11Y`. Multiple allowed.
+- `type` — `HEU-<n>.<k>` (the heuristic checkpoint the matrix finding names, from
+  `{{TEMPLATES}}/heuristics.md`) or `HEU-<n>` (the heuristic as a whole), `IA`, `IXD`,
+  `CONTENT`, `DATA`, `PROCESS`, `A11Y`. Multiple allowed. Carry the checkpoint over from the
+  finding; don't re-derive it.
 - `evidence` — `Observed` / `DOM` / `Policy` / `Assumption`.
 - `affected` — persona segments, with differential if relevant.
 - `recommended direction` — a proposed direction, **one line**, NOT a decided solution:
@@ -25,6 +28,11 @@ rows. Columns:
 ## Consolidate
 Merge rows with the same root cause; name the cause. Keep per-journey location if severity
 or persona differs.
+
+**Same checkpoint, several places.** When one checkpoint (e.g. `HEU-3.4`) fails on three or
+more phases or journeys, offer it as one cluster in the candidate-routing table: it usually
+has one cause and one fix, often a pattern change (`pattern-adjustment`). Don't merge the
+rows unless the cause is the same; list them under the cluster.
 
 ## Sections
 Severity tables · coverage caveats (which evidence lenses were empty, which phases were not

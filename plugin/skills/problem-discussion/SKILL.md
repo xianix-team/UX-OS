@@ -10,7 +10,7 @@ Goal: make the register honest and defensible, not longer.
 ## Method
 1. Launch the `ux-critic` agent with `uxos/problems.md`, the matrices, and the personas.
 2. It returns a verdict per row: `keep` / `downgrade to <sev>` / `mark needs-verification` /
-   `merge into PRB-<id>` / `drop`, each with a one-line reason, plus an overall note
+   `merge into PRB-<id>` / `retag <HEU-id>` / `drop`, each with a one-line reason, plus an overall note
    (Assumption-tier count, severity-inflation pattern, clusters to merge).
 3. Present the verdicts to the designer **inline**, grouped by verdict type. Let them accept
    or override each.

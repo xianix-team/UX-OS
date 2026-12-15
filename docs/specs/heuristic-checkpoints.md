@@ -1,6 +1,6 @@
 # Spec: checkpoints under the 10 heuristics in the UX Matrix
 
-Status: **proposed**, not built.
+Status: **built** on this branch (see CHANGELOG, Unreleased).
 Branch: `spec/heuristic-checkpoints`.
 
 ## Why

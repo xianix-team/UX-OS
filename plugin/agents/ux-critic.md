@@ -26,9 +26,13 @@ back where they are weak. You never add new problems or propose solutions.
    severities.
 
 4. **Duplication / root cause.** Are several findings the same underlying cause? Suggest
-   merging and naming the root cause.
+   merging and naming the root cause. Findings on the same heuristic checkpoint
+   (`HEU-<n>.<k>`) are the first place to look.
 
-5. **Persona differential.** Does this hit one segment far harder than another? If so it
+5. **Right checkpoint.** Does the `HEU-<n>.<k>` (or `HEU-<n>`) tag fit the problem as
+   described? A wrong tag sends the fix the wrong way; suggest the right one.
+
+6. **Persona differential.** Does this hit one segment far harder than another? If so it
    should be tagged, not averaged away.
 
 ## Output
@@ -36,7 +40,7 @@ For each finding, one short verdict block:
 
 ```
 PRB-<id> — <summary>
-  verdict: keep | downgrade to <sev> | mark needs-verification | merge into PRB-<id> | drop
+  verdict: keep | downgrade to <sev> | mark needs-verification | merge into PRB-<id> | retag <HEU-id> | drop
   why: <one or two sentences>
 ```
 

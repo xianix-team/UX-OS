@@ -20,6 +20,16 @@ versions fix them.
   from plain words ("here's some user feedback"), or when `/uxos:import` meets a feedback
   file. New evidence label `User-reported` and driver `user-feedback`; `code-sync` marks
   feedback done when its item is built. Spec in `docs/specs/feedback.md`.
+- **Heuristic checkpoints in the UX Matrix.** Under each of Nielsen's 10 heuristics, the
+  matrix now checks the 22 questions from the Nielsen Norman Group Heuristic Evaluation
+  Workbook (`templates/heuristics.md`, ids like `HEU-3.4`, in our own words, credited). Each
+  checkpoint gets pass / issue / n/a / not evaluable on every reachable phase, never "pass"
+  for something not seen, then "anything else under this heuristic?" catches the rest
+  (tagged `HEU-<n>`). The matrix has a coverage table and an appendix of non-passing
+  checkpoints. Findings and problems are typed by checkpoint; the same checkpoint failing in
+  three or more places is offered as one cluster; `ux-critic` checks the tag fits. Older
+  matrices offer a re-check when updated. `check.sh` checks checkpoint ids. Spec in
+  `docs/specs/heuristic-checkpoints.md`.
 
 ## [0.37.0] — 2026-12-01
 

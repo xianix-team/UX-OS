@@ -40,7 +40,7 @@ below the frontmatter follow each template.
 | `edge-cases` | `edge-cases/<journey-id>.md` | `journey`; `open` items → `problems-register` (existing) or `open-questions` (proposed) |
 | `requirements` | `requirements/<journey-id>.md` | `journey` + `edge-cases` (if present) + `problems-register` rows scoped to the journey, + `screen-specs`, `to-be-solved`, `personas`; units `U-J<n>-<k>`, criteria `AC-<unit>.<n>`, each unit `ready`/`not-ready` |
 | `screen-spec` | `screen-specs/<journey-id>.md` | `journey`; per screen: blueprint node, entry points, sub-actions, controls, nav updates, states (cross-refs `edge-cases`) |
-| `ux-matrix` | `ux-matrix/<journey-id>.md` | `journey` + `personas[]`; columns = journey phases |
+| `ux-matrix` | `ux-matrix/<journey-id>.md` | `journey` + `personas[]`; columns = journey phases; heuristic coverage table (22 checkpoints × phases) and findings tagged `HEU-<n>.<k>` |
 | `problems-register` | `problems.md` | each row → matrix cell ref; → affected personas |
 | `product-pattern-study` | `patterns.md` | brownfield: inconsistency rows → PRB ids; greenfield: §6 populated from `design-direction` |
 | `design-direction` | `design-direction.md` | greenfield, and brownfield revamp; feeds `patterns.md` §6 directly |
@@ -121,7 +121,7 @@ domain / business objectives / compliances
 
 ## Problem `type` vocabulary
 
-`HEU-<n>` (Nielsen heuristic number) · `IA` · `IXD` · `CONTENT` · `DATA` · `PROCESS` · `A11Y`
+`HEU-<n>.<k>` (a checkpoint under Nielsen heuristic n, from `templates/heuristics.md`) or `HEU-<n>` (the heuristic as a whole) · `IA` · `IXD` · `CONTENT` · `DATA` · `PROCESS` · `A11Y`
 
 ## Response types (set at the to-be-solved gate; drives Part B)
 

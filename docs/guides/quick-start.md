@@ -394,12 +394,33 @@ Builds the UX Matrix for one journey — phases as columns, Nielsen heuristics +
 filled in automatically, evidence rows (analytics / business data / interviews) left for
 you to paste in if you have them.
 
+**Every heuristic is checked, point by point.** Under each of Nielsen's 10 heuristics, uxos
+checks the questions from the Nielsen Norman Group *Heuristic Evaluation Workbook*: 22
+checkpoints such as `HEU-3.4` "Undo and redo are supported" or `HEU-5.2` "Users are warned
+before risky actions". On every phase it can reach, each checkpoint gets one result:
+- **pass**: checked, no problem;
+- **issue**: a problem, which becomes a finding tagged with the checkpoint;
+- **n/a**: doesn't apply here (no undo needed on a read-only screen);
+- **not evaluable**: couldn't be checked (an error state it never saw, a screen behind a
+  login). uxos never marks something "pass" that it didn't see.
+
+Then it asks "anything else under this heuristic?", so problems the workbook's questions
+don't cover (an error message full of codes, say) are still found, tagged with the
+heuristic, e.g. `HEU-9`.
+
+The matrix starts with a **coverage table**: the 10 heuristics down the side, the phases
+across, and counts like "2 pass · 1 issue" in each cell. You can see at a glance what was
+checked and what wasn't. The full list of non-passing checkpoints is in an appendix. A
+matrix made before this offers to re-check itself the next time you update it.
+
 ```
 /uxos:problems
 ```
 Derives the problems register from the matrix — severity, location, type, evidence tier,
 affected personas, a recommended direction. `ux-critic` challenges each finding before it's
-final.
+final, including whether its checkpoint is the right one. When the same checkpoint fails in
+three or more places ("no undo" on four screens), it's offered as one cluster, because it
+usually has one fix.
 
 ```
 /uxos:to-be-solved

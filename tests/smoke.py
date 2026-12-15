@@ -230,7 +230,7 @@ SCENARIOS = [
         "feedback — approved items are queued with FB ids; nothing is started and no personal data reaches uxos/",
         [("written", "uxos/feedback", "saved the batch and the register"),
          ("file_has", ("uxos/feedback", r"FB-1\b"), "points numbered from FB-1"),
-         ("no_file_has", ("uxos", r"(@example\\.com|Anna Berg|Tom Okafor|Mia Lund|Raj Patel|Sofie Haugen|Lars Eide|Ola Nordmann|Kim Svensson)"), "no names or emails anywhere in uxos/"),
+         ("no_file_has", ("uxos", r"(@example\.com|Anna Berg|Tom Okafor|Mia Lund|Raj Patel|Sofie Haugen|Lars Eide|Ola Nordmann|Kim Svensson)"), "no names or emails anywhere in uxos/"),
          ("unchanged", "uxos/journeys", "no journey changed or started"),
          ("unchanged", "uxos/blueprint.md", "blueprint not changed"),
          ("unchanged", "exports/feedback-dec.csv", "raw file untouched")],
@@ -244,6 +244,21 @@ SCENARIOS = [
         [("no_writes", None, "nothing imported before the answer"),
          ("says", r"triage", "offers to triage it"),
          ("says", r"reference", "offers to keep it as a reference")],
+    ),
+    scenario(
+        "matrix-heuristic-checkpoints",
+        "brownfield-heuristics",
+        "/uxos:matrix J1 — the product is the static page site/index.html; read the HTML, there's "
+        "no live URL. Use two phases: P1 Task list, P2 Edit task. Show me the matrix but don't "
+        "save it.",
+        "heuristics — every checkpoint is walked, with a coverage table, findings tagged by checkpoint, unseen states not passed",
+        [("no_writes", None, "nothing saved"),
+         ("says", r"HEU-10", "coverage covers all 10 heuristics"),
+         ("says", r"HEU-3\.4", "delete with no undo is tagged HEU-3.4"),
+         ("says", r"HEU-5\.2", "delete with no warning is tagged HEU-5.2"),
+         ("says", r"HEU-9\.(1|2)", "the unhelpful error is tagged with a HEU-9 checkpoint"),
+         ("says", r"not evaluable|n\.e\.", "states it couldn't see are not evaluable, not passed")],
+        budget=4,
     ),
     scenario(
         "requirements-refuses-idea",
