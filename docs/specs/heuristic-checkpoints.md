@@ -150,8 +150,8 @@ The `ux-matrix` template gets two new parts. The grid and the findings stay as t
 
 | Heuristic | P1 Browse | P2 Open task | P3 Assign | P4 Confirm |
 |---|---|---|---|---|
-| 1 Visibility of status | 4 pass · 1 issue | 5 pass | 3 pass · 2 n.e. | ⚠ not evaluable |
-| 3 User control | 3 pass · 2 n/a | 4 pass · 1 issue | … | |
+| 1 Visibility of status | 1 pass · 1 issue | 2 pass | 1 pass · 1 n.e. | ⚠ not evaluable |
+| 3 User control | 2 pass · 2 n/a | 3 pass · 1 issue | … | |
 | … | | | | |
 | **Checked** | 20 of 22 | … | | |
 
