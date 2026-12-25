@@ -25,6 +25,8 @@ below the frontmatter follow each template.
 | `design_records_path` | product-context | only when the designer kept an older project's `uxos/handoff/` folder; omitted otherwise |
 | `mirrored_commit`, `mirrored_at` | design-records/design-system | the code commit Claude Design last mirrored via /design-sync |
 | `built` | requirements units | `not yet` \| `partial` (AC ids met) \| `<commit sha>` — set by code-sync |
+| `cases`, `requirements` | test-cases | number of cases in the file; the requirements file it belongs to |
+| `covered` | test cases | `not yet` \| `<test file>:<line>` — set by code-sync when it finds the case id in a test |
 | `grouping` | to-be-solved | `user-group` (improve/revamp, from a problems register) \| `theme` (greenfield, from `problem-validation`) |
 
 ## Artifact types & key links
@@ -39,6 +41,7 @@ below the frontmatter follow each template.
 | `journey` | `journeys/<id>--<slug>.md` | `feature` (blueprint node) + `personas[]`; `surfaces[]` when it crosses actors |
 | `edge-cases` | `edge-cases/<journey-id>.md` | `journey`; `open` items → `problems-register` (existing) or `open-questions` (proposed) |
 | `requirements` | `requirements/<journey-id>.md` | `journey` + `edge-cases` (if present) + `problems-register` rows scoped to the journey, + `screen-specs`, `to-be-solved`, `personas`; units `U-J<n>-<k>`, criteria `AC-<unit>.<n>`, each unit `ready`/`not-ready` |
+| `test-cases` | `test-cases/<journey-id>.md` | `requirements` (same journey) — written and approved with it; cases `TC-<unit>.<n><letter>`, each testing one `AC-<unit>.<n>`; fields Tests, Type, Preconditions, Steps, Test data, Expected result, Rules, Covered |
 | `screen-spec` | `screen-specs/<journey-id>.md` | `journey`; per screen: blueprint node, entry points, sub-actions, controls, nav updates, states (cross-refs `edge-cases`) |
 | `ux-matrix` | `ux-matrix/<journey-id>.md` | `journey` + `personas[]`; columns = journey phases; heuristic coverage table (22 checkpoints × phases) and findings tagged `HEU-<n>.<k>` |
 | `problems-register` | `problems.md` | each row → matrix cell ref; → affected personas |

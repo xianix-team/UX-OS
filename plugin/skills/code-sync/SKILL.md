@@ -78,6 +78,8 @@ rather than re-counting. The steps below are the fallback (and what the claude.a
    `synced_commit` yet, this is a first look at the code — run **Mode 3** instead.
 2. **Match to the model**, strongest evidence first:
    - **Unit ids** — `U-J<n>-<k>` (or `J<n>`) in a commit message or PR title: a direct match.
+   - **Test case ids** — `TC-U-J<n>-<k>.<m><letter>` in a test's name in a changed test
+     file: that case now has a test.
    - **Routes, screens, components** — new/changed/deleted files mapped to blueprint nodes,
      journey steps, screen-spec screens, and `patterns.md` components.
    - **Strings and copy** — new UI text that matches a proposed journey or unit.
@@ -92,6 +94,7 @@ rather than re-counting. The steps below are the fallback (and what the claude.a
    | **Built** | a `proposed` node/journey/screen/unit now exists in code | node and journey `state: proposed → existing`; unit `built: <sha>` |
    | **Changed** | an `existing` flow, screen, rule, or pattern differs from the model | edit the journey step / screen spec / pattern; old version noted in the change log |
    | **Partial** | some of a unit's acceptance criteria are visibly met, others not | unit `built: partial`, listing which AC ids are met |
+   | **Tested** | a test names a test case id | the case's `Covered: <test file>:<line>` in `test-cases/<journey-id>.md`; a case id that matches no case is listed, never added |
    | **New** | built but not in the model at all | new blueprint node marked `[from code]`; offer `/uxos:feature-mapping` to place it properly |
    | **Removed** | in the model as existing, gone from the code | mark the node/journey `removed`, never delete |
    | **Rule** | a business rule was added, changed, or retired in code | update `business-rules.md`: new `BR-<n>`, changed value (old → new in its change log), or `retired`; a `proposed` rule now in code → `existing`. List the journeys and units that cite it (`Used by`) so the designer sees the impact |

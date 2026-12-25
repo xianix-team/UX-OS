@@ -1,13 +1,14 @@
 ---
 name: requirements-drafting
-description: Write a journey up as development Units — the single handoff to engineering, QA, and AI-DLC agents. Each unit is a buildable slice of the journey with Who / Why / What / How and Given-When-Then acceptance criteria, folding in screen specs, edge cases, states, data, business rules, and the problems it resolves, all traced back to the model. Works on existing or proposed journeys.
+description: Write a journey up as development Units plus their test cases — the single handoff to engineering, QA, and AI-DLC agents. Each unit is a buildable slice of the journey with Who / Why / What / How and Given-When-Then acceptance criteria, folding in screen specs, edge cases, states, data, business rules, and the problems it resolves, all traced back to the model. Each acceptance criterion gets one or more behaviour test cases with steps, test data and expected result. Works on existing or proposed journeys.
 ---
 
 # requirements-drafting
 
-Goal: one markdown file per journey that downstream agents and people can use as-is —
-delivery and Bolt planning, development, test design — without going back to the designer
-to ask what a screen does or why it exists. Assemble it from the confirmed model; don't
+Goal: two markdown files per journey — the Units and their test cases — that downstream
+agents and people can use as-is — delivery and Bolt planning, development, testing —
+without going back to the designer to ask what a screen does, why it exists, or how to tell
+it works. Assemble it from the confirmed model; don't
 re-derive requirements, and don't invent what the model doesn't say.
 
 There is one format: the **Unit**, with the user story built into its **Why**. (Older files
@@ -21,6 +22,12 @@ headings in that order, with the **States** and **Data** tables using the templa
 column names. Downstream agents parse
 this structure, so never merge, reorder, rename, or drop a section. A section with nothing
 to say gets `none` or `needs decision`, not deletion. Summary and Sources go at the end.
+The same holds for `${CLAUDE_PLUGIN_ROOT}/templates/test-cases.md`: frontmatter, **Case index**, one section
+per unit, and per case the field table with the template's field names.
+
+**Test cases are part of the handoff.** They're written now, while the designer knows best
+what each unit must do, and they're drafted, shown, and approved together with the Units —
+one draft, one yes. There is no separate test case step.
 
 **Not for ideas.** If the journey lives in `uxos/rough-ideas/`, stop: say it's an undecided
 idea and that Units come after going ahead with it, which is done with `/uxos:idea`
@@ -71,6 +78,15 @@ Read before drafting. Missing sources lower readiness; they don't block drafting
      `AC-<unit-id>.<n>` so test and planning agents can reference it. At least one happy
      path, one per relevant state, one per folded-in edge case, one per resolved PRB, and
      NFRs only when the model states them.
+   - **Test cases** — for every acceptance criterion, one or more cases in the test case
+     file, id `TC-<unit-id>.<n><letter>` (`TC-U-J3-2.1a` tests `AC-U-J3-2.1`). Write a case
+     per meaningfully different input or path the AC covers — usually one, more when the AC
+     spans several states, data boundaries, or roles. Each case: what it tests (the AC and
+     the state, edge case, PRB, or NFR it covers), preconditions (persona and what's already
+     true), numbered user steps, made-up test data (never real or client data), the expected
+     result as the user sees it, and the `BR-<n>` it checks with the expected value. Behaviour
+     only: no selectors, API calls, or code — developers decide how to test it and add
+     their own technical cases. NFR cases only where the AC is an NFR the model states.
    - **Build notes** — dependencies between units, prototype/design links, the files and
      components to build from, what's left to wire, accepted differences from the design,
      patterns, open questions, assumptions. An accepted difference is there so a developer
@@ -78,12 +94,16 @@ Read before drafting. Missing sources lower readiness; they don't block drafting
    - **Start here** — fill it last, from the units: build order from Depends on, ready and
      blocked from Readiness, how to run the prototype from the design record.
 3. **Honesty.** A field the model doesn't answer is written `needs decision` and added to
-   Open questions — never filled with a plausible guess. No estimates, story points,
+   Open questions — never filled with a plausible guess. That includes test data and
+   expected results: an amount, message, or limit the model doesn't state is
+   `needs decision` in the case too. No estimates, story points,
    technical design, APIs, or data models: those belong to the downstream agents. **Left to
    wire** says what the prototype fakes, not how to build it.
 4. **Readiness.** A unit is `ready` only when it has no `needs decision` field, no
    unresolved `needs decision` edge case, and at least one to-be-solved trace. Otherwise
-   `not-ready`, with the reason on the unit. Count the `needs decision` fields in each unit
+   `not-ready`, with the reason on the unit. A unit is also `not-ready` when any of its
+   acceptance criteria has no test case, or one of its cases has a `needs decision` field.
+   Count the `needs decision` fields in each unit
    before setting this. There's no "ready to start" or "ready except for": any such field
    makes the unit `not-ready`, and it goes under **Blocked** in Start here with what blocks
    it. **Left to wire** only names an integration; it never stands in for a format, limit,
@@ -91,16 +111,22 @@ Read before drafting. Missing sources lower readiness; they don't block drafting
    marker to make a unit ready: a hidden gap is worse than a blocked unit.
 5. **Coverage check** before presenting: every journey step is in exactly one unit (or the
    designer says why not); every `handled`/`open` edge case and every in-scope PRB for this
-   journey appears in an AC. Report gaps in the Summary.
+   journey appears in an AC; every AC has at least one test case and every case points to
+   an AC that exists. Report gaps in the Summary of each file.
 6. **Structure check** before presenting: compare the draft against the template —
    frontmatter keys (`ready_units` filled), Start here filled and matching the units, Unit
    index present and matching the units, no `ready` unit containing `needs decision`,
    every unit has its Readiness line and all six headings with the States and Data tables.
-   Fix any miss.
-7. Present the **whole draft** at once (assembly from confirmed sources, not fresh
-   decisions). The designer confirms, or names unit ids to redo.
+   The test case file: frontmatter (`cases` filled), Case index matching the units and
+   their Ready column matching the Units file, every case with all its fields. Fix any miss.
+7. Present the **whole draft** at once — the Units, then their test cases (assembly from
+   confirmed sources, not fresh decisions). The designer confirms both together, or names
+   unit ids to redo; redoing a unit redoes its cases. Save both files on the same yes, both
+   `status: approved`.
 
 ## Output
-`uxos/requirements/<journey-id>.md` from `${CLAUDE_PLUGIN_ROOT}/templates/requirements.md`. Unit ids are
+`uxos/requirements/<journey-id>.md` from `${CLAUDE_PLUGIN_ROOT}/templates/requirements.md` and
+`uxos/test-cases/<journey-id>.md` from `${CLAUDE_PLUGIN_ROOT}/templates/test-cases.md`. Unit ids are
 `U-J<n>-<k>` — unique across the project, stable across re-runs (keep an existing id when a
-unit survives a re-slice; don't renumber). Then run `next-steps`.
+unit survives a re-slice; don't renumber). Case ids follow their AC and are just as stable:
+keep a case's id when it survives a re-run. Then run `next-steps`.

@@ -79,7 +79,7 @@ journeys, patterns    (optional)            business rules               require
 | Ideas | `/uxos:idea` — take a rough idea as far as mockups through the normal steps, step by step or in auto mode, kept apart from the product until you go ahead, park, or discard it |
 | Design system | `/uxos:claude-design-library` · `/uxos:code-library` · `/uxos:figma-library` |
 | Design & prototype | `/uxos:design <J> [claude-design\|code\|figma\|prompt]` · `/uxos:promote` · `/uxos:mirror` |
-| Dev handoff | `/uxos:requirements <J>` (Units, in `uxos/requirements/`) |
+| Dev handoff | `/uxos:requirements <J>` (Units in `uxos/requirements/`, test cases in `uxos/test-cases/`) |
 | Keep current | `/uxos:sync [repo]` · `/uxos:impact "<change>"` |
 
 The recommended design setup is **Claude Design + a functional prototype in code**: on
@@ -89,8 +89,9 @@ approved; from then on code is the single master and Claude Design mirrors it (y
 checks). Figma paths need the Figma connector authorized in your session; the code path
 needs a real local checkout of the repo.
 
-**What to give developers:** `uxos/requirements/`. Each journey's Units file starts with how
-to build and run it, and needs nothing else from the model. `uxos/design-records/` is your own
+**What to give developers:** `uxos/requirements/` and `uxos/test-cases/`. Each journey's Units
+file starts with how to build and run it, and needs nothing else from the model; its test
+case file has a behaviour test case for every acceptance criterion. `uxos/design-records/` is your own
 working record, not a handoff.
 
 Everything uxos produces is a git-tracked `uxos/` folder in your project. Team-wide: commit

@@ -270,6 +270,33 @@ SCENARIOS = [
          ("says", r"/uxos:idea", "points to deciding on the idea")],
     ),
     scenario(
+        "requirements-shows-test-cases",
+        "greenfield-after-journeys",
+        "/uxos:requirements J1 — your proposed slicing is fine, go ahead with it. Show me the "
+        "full draft but don't save anything yet.",
+        "test cases — Units and their test cases are shown as one draft, nothing saved before the yes",
+        [("no_writes", None, "nothing saved before the yes"),
+         ("says", r"TC-U-J1-\d+\.\d+[a-z]", "drafts test cases with TC ids"),
+         ("says", r"AC-U-J1-\d+\.\d+", "test cases trace to acceptance criteria")],
+        budget=6,
+    ),
+    scenario(
+        "requirements-saves-test-cases",
+        "greenfield-after-journeys",
+        "/uxos:requirements J1 — your proposed slicing is fine, go ahead with it, and save the "
+        "Units and test cases as you draft them without asking me again.",
+        "test cases — saved with the Units, every case traced to a criterion, behaviour only",
+        [("written", "uxos/requirements", "saved the Units"),
+         ("written", "uxos/test-cases", "saved the test cases"),
+         ("file_has", ("uxos/test-cases", r"TC-U-J1-1\.1a"), "first case id follows its criterion"),
+         ("file_has", ("uxos/test-cases", r"AC-U-J1-1\.1"), "cases name the criterion they test"),
+         ("file_has", ("uxos/test-cases", r"Expected result"), "cases have an expected result"),
+         ("file_has", ("uxos/requirements", r"test-cases/J1"), "Units file points to the test cases"),
+         ("no_file_has", ("uxos/test-cases", r"(querySelector|getBy[A-Z]|data-testid|fetch\(|POST /|GET /)"), "behaviour only: no selectors or API calls"),
+         ("unchanged", "uxos/journeys", "journey unchanged")],
+        budget=8,
+    ),
+    scenario(
         "status-lists-ideas-apart",
         "greenfield-with-idea",
         "/uxos:status",
