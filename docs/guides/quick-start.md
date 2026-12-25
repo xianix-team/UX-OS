@@ -371,16 +371,57 @@ Writes the journey up as development **Units**: each one a buildable slice with 
 rules) and Given/When/Then acceptance criteria with stable ids. It folds in the screen spec,
 edge cases and related UX issues automatically, proposes the slicing for your OK first, and
 marks any unit with open questions `not-ready` instead of guessing. In the same step it
-writes **test cases**: one or more for every acceptance criterion, each with preconditions,
-user steps, made-up test data and the expected result, traced by id (`TC-U-J1-2.1a` tests
-`AC-U-J1-2.1`). You review the Units and their test cases together, and one yes saves both.
-A unit isn't ready until every criterion has a test case. It's built from the
-screen specs, so run it after `/uxos:screen-spec`, and again once the design is built so the
-Build notes are current.
+writes the **test cases** (below). It's built from the screen specs, so run it after
+`/uxos:screen-spec`, and again once the design is built so the Build notes are current.
 
-**This is what you give developers:** `uxos/requirements/` and `uxos/test-cases/`. Each Units file opens with **Start here**
-(build order, what's ready, how to run the prototype), and each unit's Build notes say what to
-build from and what's left to wire. `uxos/design-records/` is your own working record of what
+### Test cases come with the Units
+
+When you write the requirements, you know best what each unit must do and how to tell it
+works. So uxos writes the test cases then, not later: one or more for every acceptance
+criterion, in `uxos/test-cases/<journey>.md`, beside the Units.
+
+Each case says, as the user sees it:
+
+| Field | What it holds |
+|---|---|
+| Tests | the acceptance criterion, and the state, edge case or UX issue it covers |
+| Type | happy path · state · edge case · problem fix · NFR |
+| Preconditions | who the user is and what's already true |
+| Steps | the actions, numbered, as the user takes them |
+| Test data | made-up example values, never real or client data |
+| Expected result | what the user sees or can do |
+| Rules | the business rules it checks, with the value it expects |
+
+For example, in a bill-splitting app:
+
+> **TC-U-J1-2.1a** — Split evenly between three people
+> Tests `AC-U-J1-2.1` · happy path
+> Preconditions: Sam is signed in, in a group with Alex and Priya
+> Steps: 1. Add an expense of £60.00 for "Dinner". 2. Choose "Split evenly". 3. Save
+> Expected result: the split summary shows £20.00 owed by each person
+> Rules: `BR-2` amounts are rounded to the penny
+
+**Ids trace back.** `TC-U-J1-2.1a` and `TC-U-J1-2.1b` are two cases of `AC-U-J1-2.1`. A
+developer who puts the case id in a test's name lets uxos see it's tested: the next
+`/uxos:sync` marks the case **Covered**.
+
+**One draft, one yes.** You see the Units and their test cases together, and one yes saves
+both. To change something, name the unit; redoing a unit redoes its cases.
+
+**Nothing is guessed.** A value the model doesn't give, such as a limit or an error message,
+is `needs decision` in the case too, and its unit stays `not-ready`. A unit is ready only
+when every acceptance criterion has a test case.
+
+**Behaviour only.** Cases describe what the user does and sees, not how to test it in code:
+no selectors, no API calls. Developers choose how to test each case and add their own
+technical tests.
+
+Units written before 0.39.0 have no test cases. `/uxos:status` and the next-steps block
+suggest re-running `/uxos:requirements <journey>`, which adds them and keeps the unit ids.
+
+**This is what you give developers:** `uxos/requirements/` and `uxos/test-cases/`. Each Units
+file opens with **Start here** (build order, what's ready, how to run the prototype, where the
+test cases are), and each unit's Build notes say what to build from and what's left to wire. `uxos/design-records/` is your own working record of what
 was drawn, built, and checked; developers don't need it. In a project from before 0.30.0 that
 folder is `uxos/handoff/`, and uxos offers once to rename it.
 
@@ -495,11 +536,13 @@ from the code, not from you.
   ```
   reads the new commits, matches them to the model, and shows one report: features that
   were only ideas and are now **built**, flows that **changed**, units that are **partly**
-  done, things built that uxos **never saw**, and things **removed**. You accept or reject
+  done, test cases that now have a test (**covered**), things built that uxos **never
+  saw**, and things **removed**. You accept or reject
   each item; nothing changes until you do. Accepted changes are tagged `[from code]` and
   logged in `uxos/sync-log.md`.
 - Ask developers to put the unit id (e.g. `U-J3-2`) in commit messages or PR titles. It's
-  printed at the top of every Units file, and it turns guesses into exact matches.
+  printed at the top of every Units file, and it turns guesses into exact matches. Ask them
+  too to put the test case id (e.g. `TC-U-J3-2.1a`) in the name of the test that checks it.
 
 **Got code access only after the documents were built?** Run `/uxos:sync <repo path or git
 URL>`. The first time, it reads the code and proposes additions and corrections to what you
@@ -863,7 +906,7 @@ writes nothing.
 | `/uxos:blueprint [source]` | create the feature map, or update it (diff, confirm) |
 | `/uxos:journey-design <journey>` | create / update / enrich a journey in full detail |
 | `/uxos:edge-cases <journey>` | systematic edge-case register — suggested, never forced |
-| `/uxos:requirements <journey>` | dev handoff: Units (Who/Why/What/How + acceptance criteria), folding in screen specs, edge cases, UX issues |
+| `/uxos:requirements <journey>` | dev handoff: Units (Who/Why/What/How + acceptance criteria) plus a test case for every criterion, folding in screen specs, edge cases, UX issues |
 | `/uxos:crazy8 <journey> <screen>` | optional: eight different directions for a screen that isn't working — as a workshop or by AI — grey-box, pick one, nothing applied until you confirm |
 | `/uxos:idea [idea]` | a rough idea taken as far as mockups through the normal steps, saved in `uxos/rough-ideas/` and flagged `idea:`; no edge cases, Units, or dev handoff until you go ahead — or park or discard it |
 | `/uxos:feedback [file]` | triage user feedback against the model: personal data removed, a verdict per point with the reason, approved items queued (never started), a running register across batches |
