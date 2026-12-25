@@ -1,9 +1,9 @@
 ---
-description: Write a journey up as development Units — Who / Why / What / How with Given-When-Then acceptance criteria — the single handoff to engineering, QA, and AI-DLC agents.
+description: Write a journey up as development Units — Who / Why / What / How with Given-When-Then acceptance criteria — plus a test case for every criterion; together the single handoff to engineering, QA, and AI-DLC agents.
 argument-hint: "<journey id>"
 ---
 
-Write the development Units for journey `$ARGUMENTS`.
+Write the development Units and their test cases for journey `$ARGUMENTS`.
 
 ## Steps
 
@@ -22,8 +22,9 @@ Write the development Units for journey `$ARGUMENTS`.
 
 3. Run the `requirements-drafting` skill:
    - Propose the slicing (unit titles + steps each covers) and wait for the designer's OK.
-   - Then draft every unit in full and present the whole file at once; take corrections
-     by unit id.
+   - Then draft every unit in full, with the test cases for each of its acceptance
+     criteria, and present both files at once; take corrections by unit id. They're
+     approved together: one yes saves both.
 
 4. Before presenting and before writing, check the draft:
    - **Readiness:** go through each unit. Any `needs decision` in it means `Readiness:
@@ -40,9 +41,13 @@ Write the development Units for journey `$ARGUMENTS`.
      don't record one.
    - **Start here** has only the template's lines; other notes go in the Summary.
    - **Developers:** the design record appears only under Sources.
+   - **Test cases:** every acceptance criterion has at least one case and every case names
+     an AC that exists. A missing case, or a case with `needs decision` in its test data or
+     expected result, makes its unit `not-ready`. Test data is made up, never real or client
+     data. Behaviour only: no selectors, API calls, or code.
 
-5. Write `uxos/requirements/<id>.md`.
+5. Write `uxos/requirements/<id>.md` and `uxos/test-cases/<id>.md`, both `status: approved`.
 
 6. Run the `next-steps` skill and present its block.
 
-Templates: `${CLAUDE_PLUGIN_ROOT}/templates/requirements.md`.
+Templates: `${CLAUDE_PLUGIN_ROOT}/templates/requirements.md`, `${CLAUDE_PLUGIN_ROOT}/templates/test-cases.md`.

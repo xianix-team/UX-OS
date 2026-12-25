@@ -370,11 +370,15 @@ Writes the journey up as development **Units**: each one a buildable slice with 
 (user story + trace to to-be-solved), What, How (flow, screens, states, data, business
 rules) and Given/When/Then acceptance criteria with stable ids. It folds in the screen spec,
 edge cases and related UX issues automatically, proposes the slicing for your OK first, and
-marks any unit with open questions `not-ready` instead of guessing. It's built from the
+marks any unit with open questions `not-ready` instead of guessing. In the same step it
+writes **test cases**: one or more for every acceptance criterion, each with preconditions,
+user steps, made-up test data and the expected result, traced by id (`TC-U-J1-2.1a` tests
+`AC-U-J1-2.1`). You review the Units and their test cases together, and one yes saves both.
+A unit isn't ready until every criterion has a test case. It's built from the
 screen specs, so run it after `/uxos:screen-spec`, and again once the design is built so the
 Build notes are current.
 
-**This is what you give developers:** `uxos/requirements/`. Each file opens with **Start here**
+**This is what you give developers:** `uxos/requirements/` and `uxos/test-cases/`. Each Units file opens with **Start here**
 (build order, what's ready, how to run the prototype), and each unit's Build notes say what to
 build from and what's left to wire. `uxos/design-records/` is your own working record of what
 was drawn, built, and checked; developers don't need it. In a project from before 0.30.0 that

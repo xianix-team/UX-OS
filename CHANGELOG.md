@@ -8,6 +8,16 @@ versions fix them.
 
 ## [Unreleased]
 
+### Added
+- **Test cases in the dev handoff.** `/uxos:requirements` now writes
+  `uxos/test-cases/<journey>.md` with the Units: one or more behaviour test cases for every
+  acceptance criterion, each with preconditions, user steps, made-up test data, the expected
+  result and the business rules it checks. Ids trace to the criterion (`TC-U-J1-2.1a` tests
+  `AC-U-J1-2.1`). Units and test cases are shown as one draft and saved on one yes. A unit
+  is `not-ready` while any criterion has no test case or a case has `needs decision` in it.
+  `code-sync` marks a case covered when a test names its id. Journeys with Units from before
+  this release are offered a re-run that adds the test cases and keeps the unit ids.
+
 ## [0.38.0] — 2026-12-15
 
 ### Added

@@ -31,8 +31,10 @@ on?" interaction model.
    **Units:** the Units in `uxos/requirements/` are the dev handoff. If a journey's design
    record has changed since its Units file (compare git dates), or the file has no **Start
    here** block, suggest re-running `/uxos:requirements <id>` so developers aren't working
-   from stale build notes. When a journey's Units are ready, say to give developers
-   `uxos/requirements/`, not `uxos/design-records/`.
+   from stale build notes. A journey with a Units file but **no `uxos/test-cases/<id>.md`**
+   (made before test cases were part of the handoff) gets the same suggestion: re-running
+   writes the test cases and keeps the unit ids. When a journey's Units are ready, say to
+   give developers `uxos/requirements/` and `uxos/test-cases/`, not `uxos/design-records/`.
 
    **Code sync:** if `product-context.md` has a `repo`, report commits on `repo_branch` since
    `synced_commit`; any → suggest `/uxos:sync` as a gap worth closing (first, before new

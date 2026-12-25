@@ -17,8 +17,8 @@ silently, and the method suggests next steps but never forces a sequence.
 
 Either way the artifact schemas and the gates are identical. Templates are in `templates/`.
 
-**Who reads what.** `uxos/requirements/` (Units) is the dev handoff: developers, QA, and AI-DLC
-agents need nothing else. `uxos/design-records/` is the designer's working record: what was
+**Who reads what.** `uxos/requirements/` (Units) and `uxos/test-cases/` (their test cases) are
+the dev handoff: developers, QA, and AI-DLC agents need nothing else. `uxos/design-records/` is the designer's working record: what was
 drawn or built, how it was checked, what was decided.
 
 **Older projects** keep these records in `uxos/handoff/`. Treat that folder as
@@ -55,7 +55,7 @@ skips all of them and drifts out of the product's scope.
 | a screen that isn't working — explore eight different directions, Crazy 8s, a sketching workshop | `crazy8` (`/uxos:crazy8`, optional) |
 | user feedback to sort through: reviews, support tickets, survey or NPS comments, "here's some user feedback" | `feedback-triage` (`/uxos:feedback`) |
 | a rough idea taken as far as mockups without it becoming part of the product, "what if…", "just an idea" | `idea` (`/uxos:idea`) |
-| user stories, units, dev handoff | `requirements-drafting`; client doc cross-check: `requirements-gap-analysis` |
+| user stories, units, test cases, dev handoff | `requirements-drafting`; client doc cross-check: `requirements-gap-analysis` |
 | visual direction (greenfield, or a brownfield revamp), a mood board, style tiles | `design-direction` |
 | a design system | `figma-library`, `claude-design-library`, or `code-library` (+ `code-build-contract`) |
 | screens in Figma, Claude Design, a design prompt, or a functional prototype in code | `design-handoff` |
@@ -243,7 +243,7 @@ User journeys → wireframing → solution test). These steps are runnable, in t
 | 2 | `procedures/journey-design.md` | `journey` — full detail: Step / How / Why / Technical-delight table, Core Experience, `state: proposed` |
 | 2a | `procedures/edge-case-analysis.md` *(suggested, never forced)* | `edge-cases` — input/data, state/timing, actor/permission, system/network, cross-surface handoff, accessibility/device, each with severity and proposed handling |
 | 2b | `procedures/screen-specification.md` *(suggested, strongly — this is what design-handoff was missing)* | `screen-specs` — per screen the journey touches: entry points, sub-action items, controls, nav/menu updates, states, Composition (arrangement — what the code path builds from), one screen at a time confirmed |
-| 2c | `procedures/requirements-drafting.md` *(suggested, never forced — after screen specs, since units are built from them; refreshed when the design is built)* | `requirements` — development Units (Who/Why/What/How + acceptance criteria), the single dev handoff, folding in edge cases + any `problems.md` rows scoped to this journey |
+| 2c | `procedures/requirements-drafting.md` *(suggested, never forced — after screen specs, since units are built from them; refreshed when the design is built)* | `requirements` + `test-cases` — development Units (Who/Why/What/How + acceptance criteria) and a behaviour test case for every criterion, approved together as the single dev handoff, folding in edge cases + any `problems.md` rows scoped to this journey |
 | 2d | `procedures/figma-library.md` *(once, before the first Figma handoff — on greenfield this runs only after `design-direction` → `pattern-study`)* | the Figma design system, built bottom-up by atomic level — colour → typography → spacing/radius/elevation → atoms → molecules → organisms → templates — confirmed stage by stage; not tied to any one journey. Screens (Pages) come later from `design-handoff`, composed from these |
 | 2e | `procedures/code-library.md` *(once, before the first code-path handoff — needed wherever no component library exists: greenfield, or a brownfield product styled by one-off overrides)* | the design system in code, built bottom-up and confirmed level by level, held to `procedures/code-build-contract.md` |
 | 3 | `procedures/design-handoff.md` | Figma screens, reusing the library above and any `screen-specs` (delegates to `figma-generate-design`, needs the connector authorized) **or** a `design-prompt` for Stitch/another tool **or** real screen code built in the repo from existing components — warns explicitly if no `screen-specs` exist |

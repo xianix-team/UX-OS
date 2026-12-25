@@ -22,8 +22,10 @@ marked `not-ready` rather than filled in by guesswork.
 - **Ready now:** <ready unit ids> · **Blocked:** <not-ready unit ids, each with what blocks it — or none>
 - **See it running:** <branch; command → route; how to open the state switcher — or "no prototype yet">
 - **Design system:** <where the library lives and how its levels are organised — or "no code library yet">
+- **Test cases:** `test-cases/J<n>.md` — <n> cases covering every acceptance criterion
 - **Commits:** put the unit id (e.g. `U-J<n>-1`) in commit messages or PR titles for work on
-  that unit. uxos reads them to keep its model in step with what was built.
+  that unit, and the test case id (e.g. `TC-U-J<n>-1.1a`) in the name of the test that
+  checks it. uxos reads them to keep its model in step with what was built and tested.
 
 ## Unit index
 
@@ -106,9 +108,10 @@ this unit needs that isn't in the register yet is `needs decision`, never invent
 ## Summary
 - **Units:** <total> · **ready:** <n> · **not-ready:** <n> (<ids>)
 - **Coverage:** <journey steps not covered by any unit — should be none; edge cases not folded in; PRBs not resolved>
+- **Test cases:** <total> · **acceptance criteria with no case:** <list — should be none>
 - **Open questions blocking handoff:** <list>
 
 ## Sources
-`journeys/<id>.md` · `screen-specs/<id>.md` <or "not yet written"> ·
+`journeys/<id>.md` · `test-cases/<id>.md` · `screen-specs/<id>.md` <or "not yet written"> ·
 `edge-cases/<id>.md` <or "not yet written"> · `to-be-solved.md` · `problems.md` <if any> ·
 `personas/` · `design-records/<id>.md` <if a prototype exists>
