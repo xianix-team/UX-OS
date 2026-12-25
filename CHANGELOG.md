@@ -8,6 +8,8 @@ versions fix them.
 
 ## [Unreleased]
 
+## [0.39.0] — 2026-12-25
+
 ### Added
 - **Test cases in the dev handoff.** `/uxos:requirements` now writes
   `uxos/test-cases/<journey>.md` with the Units: one or more behaviour test cases for every
@@ -538,7 +540,8 @@ right and the arrangement wrong, because nothing in the model said *where* thing
 - `/uxos:edge-cases`, `/uxos:requirements`, `/uxos:screen-spec`.
 - `docs/quick-start.md`.
 
-[Unreleased]: https://github.com/xianix-team/UX-OS/compare/v0.38.0...HEAD
+[Unreleased]: https://github.com/xianix-team/UX-OS/compare/v0.39.0...HEAD
+[0.39.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.39.0
 [0.38.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.38.0
 [0.37.0]: https://github.com/xianix-team/UX-OS/releases/tag/v0.37.0
 [0.36.1]: https://github.com/xianix-team/UX-OS/releases/tag/v0.36.1
